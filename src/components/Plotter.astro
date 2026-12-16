@@ -1,0 +1,31 @@
+---
+import Glyph from './Glyph.astro';
+---
+<button type="button" class="plot" aria-label="Draw another curve" title="Draw another curve">
+  <svg viewBox="-110 -110 220 220" aria-hidden="true" fill="none" stroke-width="1">
+    <path></path>
+  </svg>
+</button>
+<div class="status tabular-nums">
+  <output>Fig. 01</output>
+  <button type="button" data-action="draw"><Glyph name="arrow-path" /> Redraw</button>
+</div>
+<script>
+  const root = document.querySelector('#plotter')!;
+  const curves = [[17, 11], [9, 16], [31, 9], [13, 23], [7, 18], [29, 19], [19, 7], [11, 15]];
+  let n = 0;
+  function draw() {
+    const [a,b] = curves[n % curves.length];
+    const path = [];
+    for (let i = 0; i <= 2160; i++) {
+      const t = Math.PI * i / 1080;
+      const x = 62 * Math.sin(a*t) + 38 * Math.sin(b*t);
+      const y = 62 * Math.cos(a*t) - 38 * Math.cos(b*t);
+      path.push(x.toFixed(2) + ',' + y.toFixed(2));
+    }
+    root.querySelector('path')!.setAttribute('d', 'M' + path.join('L') + 'Z');
+    root.querySelector('output')!.value = 'Fig. ' + String(++n).padStart(2,'0');
+  }
+  root.querySelectorAll<HTMLButtonElement>('.plot, [data-action=draw]').forEach(btn => btn.onclick = draw);
+  draw();
+</script>

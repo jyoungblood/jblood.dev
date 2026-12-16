@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Glyph from './Glyph.astro';
+
+// Keep the same featured order as jy.gh. Short labels fit the compact view.
+const featured = new Map([
+  ['vergekit/vergekit', 'Astro + Cloudflare Workers starter kit'],
+  ['jyoungblood/arena-screensaver', 'Are.na channel screensaver for macOS'],
+  ['jyoungblood/astro-arena', 'Astro content loader for the Are.na API'],
+  ['jyoungblood/pocketdocs', 'Single-page HTML documentation template'],
+  ['jyoungblood/omz-themez', 'A collection of Oh My Zsh themes'],
+]);
+const repos = await getCollection('repositories');
+const order = [...featured.keys()];
+const rank = (id: string) => featured.has(id) ? order.indexOf(id) : Infinity;
+repos.sort((a,b) => rank(a.id) - rank(b.id) || b.data.createdAt.localeCompare(a.data.createdAt));
+const count = repos.filter(r => featured.has(r.id)).length;
+---
+<div class="repo-toolbar">
+  <div class="tabs" aria-label="Repository filter" role="group">
+    <button type="button" aria-pressed="true">Featured</button>
+    <button type="button" aria-pressed="false">All ({repos.length})</button>
+  </div>
+  <button type="button" data-action="filter" aria-label="Filter repositories" title="Filter repositories" aria-expanded="false"><Glyph name="magnifying-glass" /></button>
+  <input type="search" name="filter" aria-label="Filter repositories" placeholder="Filter…" hidden />
+</div>
+<div class="scroll repo-list">
+  {repos.map(({id,data}) => (
+    <a href={data.url} rel="noopener" target="_blank" title={data.description || id}
+      data-name={data.name} data-featured={featured.has(id) ? '' : undefined}
+      hidden={!featured.has(id)}>
+      <span class="folder"></span>
+      <span class="detail"><strong>{data.name}</strong>
+        <span>{featured.get(id) ?? data.description ?? id}</span>
+      </span>
+      {data.language && <span class="language" data-lang={data.language}>{data.language}</span>}
+      <Glyph name="arrow-up-right" />
+    </a>
+  ))}
+  <p class="p-4" hidden>No matching repositories.</p>
+</div>
+<div class="status"><output>{count} repositories</output>
+  <a href="https://github.com/jyoungblood" target="_blank" rel="noopener">GitHub <Glyph name="arrow-up-right" /></a>
+</div>
+<script>
+  const root = document.querySelector('#oss')!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('.tabs button')];
+  const field = root.querySelector('input')!;
+  const filterButton = root.querySelector<HTMLButtonElement>('[data-action="filter"]')!;
+  const list = root.querySelector('.repo-list')!;
+  const rows = [...list.querySelectorAll('a')];
+  let all = false;
+
+  function update() {
+    const query = field.value.trim().toLowerCase();
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(all === Boolean(i))));
+    let count = 0;
+    for (const row of rows) {
+      const match = (row.title + ' ' + row.textContent).toLowerCase().includes(query);
+      row.hidden = (!all && !row.hasAttribute('data-featured')) || !match;
+      if (!row.hidden) count++;
+    }
+    root.querySelector('output')!.value = count + (count === 1 ? ' repository' : ' repositories');
+    list.querySelector('p')!.hidden = count > 0;
+    list.scrollTop = 0;
+  }
+  tabs.forEach((tab, i) => tab.onclick = () => { all = i === 1; update(); });
+  field.oninput = update;
+  filterButton.onclick = () => {
+    field.hidden = !field.hidden;
+    filterButton.setAttribute('aria-expanded', String(!field.hidden));
+    field.value = '';
+    if (!field.hidden) { all = true; field.focus(); }
+    update();
+  };
+  field.onkeydown = e => {
+    if (e.key === 'Escape' && !field.value) {
+      e.stopPropagation();
+      filterButton.click();
+      filterButton.focus();
+    }
+  };
+</script>

@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import Window from './Window.astro';
+import Glyph from './Glyph.astro';
+const projects = await getCollection('projects');
+const posts = (await getCollection('microblog', ({data}) => data.status === 'published'))
+  .sort((a,b) => Number(b.data.publishedAt) - Number(a.data.publishedAt));
+---
+<Window id="projects">
+  <div class="scroll reading">
+    {projects.map(({data}) => (
+      <article tabindex="-1" data-name={data.title}>
+        <h3>{data.url && /^https?:\/\//i.test(data.url) ?
+          <a href={data.url} target="_blank" rel="noopener">{data.title} <Glyph name="arrow-up-right" /></a> : data.title}</h3>
+        <p>{data.synopsis}</p>
+        <small>{[data.client, data.yearRange || data.year].filter(Boolean).join(' · ')}</small>
+      </article>
+    ))}
+    {!projects.length && <div class="empty"><h3>No selected projects yet</h3>
+      <button type="button" class="control" data-open="oss">Browse open source <Glyph name="arrow-right" /></button></div>}
+  </div>
+</Window>
+<Window id="log">
+  <div class="scroll reading">
+    {posts.map(async (post) => {
+      const { Content } = await render(post);
+      const { data } = post;
+      const date = data.publishedAt!.toISOString().slice(0,10);
+      return <article tabindex="-1" data-name={data.title || date}>
+        <time>{date}</time>
+        {data.title && <h3>{data.title}</h3>}
+        {data.type === 'link' && data.link && <a href={data.link.url} target="_blank" rel="noopener">{data.link.description || data.link.url}</a>}
+        {data.type === 'photo' && data.photos?.map(photo => <img loading="lazy" src={photo.src} alt={photo.alt} />)}
+        {(data.type === 'video' || data.type === 'audio') && data.media && (
+          data.media.kind === 'embed' ? <a href={data.media.src}>Open {data.type}</a> :
+          data.type === 'video' ? <video controls preload="none" src={data.media.src} poster={data.media.poster}></video> :
+          <audio controls preload="none" src={data.media.src}></audio>
+        )}
+        <div class="prose max-w-[65ch]"><Content /></div>
+      </article>
+    })}
+    {!posts.length && <div class="empty"><h3>No posts yet</h3>
+      <button type="button" class="control" data-open="system">View system changelog <Glyph name="arrow-right" /></button></div>}
+  </div>
+</Window>

@@ -1,0 +1,15 @@
+---
+import { type App } from '../apps';
+import Glyph from './Glyph.astro';
+interface Props { id: App }
+const { id } = Astro.props;
+---
+<span aria-hidden="true" class={'object object-' + id}>
+  <span class="face">
+    {id === 'whoami' && <><Glyph name="user" /><i></i></>}
+    {id === 'oss' && <Glyph name="code-bracket" />}
+    {id === 'log' && <i></i>}
+    {id === 'theme' && <i></i>}
+    {id === 'plotter' && Array.from({length: 6}, (_,i) => <i style={`rotate:${i*30}deg`}></i>)}
+  </span>
+</span>

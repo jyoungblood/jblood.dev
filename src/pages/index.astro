@@ -1,17 +1,94 @@
 ---
-import "../styles/global.css";
+import '@fontsource/commit-mono/latin-400.css';
+import '@fontsource/commit-mono/latin-600.css';
+import '../styles/global.css';
+import '../styles/art.css';
+import { apps, shortcuts, ids } from '../apps';
+import { presets } from '../scripts/palettes';
+import MenuBar from '../components/MenuBar.astro';
+import DesktopArt from '../components/DesktopArt.astro';
+import Window from '../components/Window.astro';
+import Glyph from '../components/Glyph.astro';
+import Buddy from '../components/Buddy.astro';
+import Repositories from '../components/Repositories.astro';
+import Collections from '../components/Collections.astro';
+import Appearance from '../components/Appearance.astro';
+import Plotter from '../components/Plotter.astro';
 ---
-
-<html lang="en">
+<!doctype html>
+<html lang="en" class="antialiased" style={Object.entries(presets.Cloud).map(([key,value]) => `--${key}:${value}`).join(';')}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>jblood.dev</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Jonathan Youngblood’s software, open source projects and experiments. Explore the bloodOS desktop." />
+    <title>bloodOS — Jonathan Youngblood</title>
+    <noscript><style is:inline>
+      body { height: auto; overflow: auto; }
+      #desktop { display: block; overflow: visible; height: auto; }
+      #desktop .pane:not([hidden]) { position: static; display: flex; width: auto; margin: 1rem; height: auto; max-height: none; }
+      #desktop :is(.shortcuts, .titlebar button, .repo-toolbar, #plotter), .menubar { display: none; }
+      #desktop .repo-list a[hidden] { display: flex !important; }
+    </style></noscript>
   </head>
-  <body class="p-20">
-    <h1 class="text-4xl font-bold">(∩｀-´)⊃━☆ ﾟ . * ･ ｡ ﾟ</h1>
+  <body class="dots">
+    <MenuBar />
+    <main id="desktop" class="isolate">
+      <canvas id="terrain" aria-hidden="true"></canvas>
+      <nav class="shortcuts" aria-label="Desktop">
+        {shortcuts.map(id => (
+          <button type="button" data-open={id}><DesktopArt id={id} /><span>{apps[id].title}</span></button>
+        ))}
+      </nav>
+      <Window id="whoami">
+        <div class="scroll bio">
+          <Buddy />
+          <div>
+            <h1>Jonathan Youngblood</h1>
+            <p>Software developer &amp; designer</p>
+            <p>I build web apps, internal tools, and open source software. I also like making little experiments like this one.</p>
+          </div>
+        </div>
+        <div class="links">
+          <a href="https://github.com/jyoungblood" target="_blank" rel="noopener">GitHub <Glyph name="arrow-up-right" /></a>
+          <a href="https://jonathanyoungblood.com" target="_blank" rel="noopener">Website <Glyph name="arrow-up-right" /></a>
+          <a href="mailto:jonathan.youngblood@gmail.com">Email <Glyph name="envelope" /></a>
+        </div>
+      </Window>
+      <Window id="oss"><Repositories /></Window>
+      <Window id="plotter"><Plotter /></Window>
+      <Collections />
+      <Appearance />
+      <Window id="system">
+        <div class="scroll reading">
+          <div class="system-logo"><span class="mark"></span>bloodOS</div>
+          <p>Version 0.1 · Jonathan Youngblood</p>
+          <article><h3>Changelog</h3>
+            <p>First desktop release. Browse open source projects, draw a curve in Plotter, or change the system colors in Appearance.</p>
+          </article>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="control" data-open="theme">Appearance…</button>
+            <button type="button" class="control" data-open="help">Quick Help</button>
+          </div>
+        </div>
+      </Window>
+      <Window id="help">
+        <div class="scroll reading">
+          <h3>Getting around</h3>
+          <p>Click a desktop icon or use Apps to open a window. On smaller screens, use the Window menu to switch apps.</p>
+          <p>Drag a title bar to move a window, double-click to maximize, or drag the striped corner to resize.</p>
+          <p>Minimized apps appear along the bottom. Choose Reset window layout under bloodOS to start over.</p>
+          <p><kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd> searches apps and content. Use the arrow keys and Enter to open a result. Escape dismisses a menu or search.</p>
+          <button type="button" class="control" data-action="search">Open search</button>
+        </div>
+      </Window>
+    </main>
+    <nav hidden class="tray" aria-label="Minimized windows">
+      {ids.map(id => <button type="button" data-open={id} hidden><Glyph name={apps[id].icon} />{apps[id].title}</button>)}
+    </nav>
+    <script>
+      import '../scripts/desktop';
+      import '../scripts/appearance';
+    </script>
   </body>
 </html>

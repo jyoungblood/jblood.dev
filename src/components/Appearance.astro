@@ -1,0 +1,60 @@
+---
+import Window from './Window.astro';
+import Glyph from './Glyph.astro';
+import { presets } from '../scripts/palettes';
+---
+<Window id="theme">
+  <div class="scroll preferences">
+    <section>
+      <h3>Appearance</h3>
+      <fieldset class="presets">
+        <legend>Presets</legend>
+        {Object.entries(presets).map(([name, colors]) => (
+          <button type="button" class="control" data-preset={name}><span style={`background:${colors.desktop}`}></span>{name}</button>
+        ))}
+      </fieldset>
+      <fieldset class="colors">
+        <legend>Colors</legend>
+        {Object.entries(presets.Cloud).map(([name, value]) =>
+          <label><input type="color" name={name} value={value} />{name}<output>{value}</output></label>)}
+      </fieldset>
+      <label class="toggle"><input type="checkbox" name="landscape" checked />Wireframe landscape</label>
+      <label class="toggle"><input type="checkbox" name="grid" checked />Dot grid</label>
+    </section>
+    <section class="sampler">
+      <h3>Kitchen sink</h3>
+      <div class="sample-frame">
+        <div class="titlebar"><span class="ridges"></span>Preview<span class="ridges"></span></div>
+        <div class="p-3">
+          <h3>System type</h3>
+          <p>The quick brown fox jumps over the lazy dog.</p>
+          <code>AaBb 0123456789</code>
+        </div>
+        <div class="status">Status bar</div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="control" id="test-dialog">Dialog…</button>
+        <button type="button" class="control" disabled>Disabled</button>
+      </div>
+      <input type="text" name="sample" aria-label="Sample text" placeholder="Text field" />
+      <div class="flex flex-wrap gap-3">
+        <label class="toggle"><input type="checkbox" name="check" checked />Check</label>
+        <label class="toggle"><input type="radio" name="choice" checked />A</label>
+        <label class="toggle"><input type="radio" name="choice" />B</label>
+      </div>
+      <input aria-label="Sample range" type="range" name="level" value="64" />
+      <progress value="64" max="100" aria-label="Sample progress"></progress>
+    </section>
+  </div>
+  <div class="status">
+    <button type="button" data-action="defaults">Reset theme</button>
+    <button type="button" data-action="copy">Copy CSS <Glyph name="clipboard" /></button>
+  </div>
+</Window>
+<dialog id="sample-dialog">
+  <div class="titlebar"><span class="ridges"></span>bloodOS<span class="ridges"></span></div>
+  <form method="dialog" class="grid gap-4 p-5">
+    <p>This is a sample dialog.</p>
+    <button type="submit" class="control justify-self-end">OK</button>
+  </form>
+</dialog>

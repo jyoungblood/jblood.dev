@@ -1,0 +1,498 @@
+[
+  {
+    "id": "jyoungblood/laravel-lexicon",
+    "name": "laravel-lexicon",
+    "description": "Visual guide to Laravel (WIP)",
+    "language": "JavaScript",
+    "url": "https://github.com/jyoungblood/laravel-lexicon",
+    "createdAt": "2026-12-12T00:27:19Z"
+  },
+  {
+    "id": "jyoungblood/laravel-brain-go",
+    "name": "laravel-brain-go",
+    "description": "Visualize your Laravel Go application's request lifecycle as an interactive graph",
+    "language": "Go",
+    "url": "https://github.com/jyoungblood/laravel-brain-go",
+    "createdAt": "2026-12-08T18:04:38Z"
+  },
+  {
+    "id": "jyoungblood/awesome-laravel-rust",
+    "name": "awesome-laravel-rust",
+    "description": "A curated list of crates, tools and articles for Laravel Rust.",
+    "language": null,
+    "url": "https://github.com/jyoungblood/awesome-laravel-rust",
+    "createdAt": "2026-12-07T18:23:44Z"
+  },
+  {
+    "id": "jyoungblood/laravel-brain-rust",
+    "name": "laravel-brain-rust",
+    "description": "Visualize your Laravel Rust application's request lifecycle as an interactive graph",
+    "language": "Rust",
+    "url": "https://github.com/jyoungblood/laravel-brain-rust",
+    "createdAt": "2026-12-06T18:35:04Z"
+  },
+  {
+    "id": "jyoungblood/jblood.dev",
+    "name": "jblood.dev",
+    "description": null,
+    "language": "Astro",
+    "url": "https://github.com/jyoungblood/jblood.dev",
+    "createdAt": "2026-12-05T16:33:12Z"
+  },
+  {
+    "id": "jyoungblood/microbloggr-demo",
+    "name": "microbloggr-demo",
+    "description": null,
+    "language": "JavaScript",
+    "url": "https://github.com/jyoungblood/microbloggr-demo",
+    "createdAt": "2026-10-28T22:25:00Z"
+  },
+  {
+    "id": "jyoungblood/microbloggr",
+    "name": "microbloggr",
+    "description": null,
+    "language": "JavaScript",
+    "url": "https://github.com/jyoungblood/microbloggr",
+    "createdAt": "2026-10-28T22:21:27Z"
+  },
+  {
+    "id": "jyoungblood/astro-arena-demo",
+    "name": "astro-arena-demo",
+    "description": "Demo implementation of the `astro-arena` package",
+    "language": "Astro",
+    "url": "https://github.com/jyoungblood/astro-arena-demo",
+    "createdAt": "2026-08-14T20:16:13Z"
+  },
+  {
+    "id": "jyoungblood/sandwichmaxxing.com",
+    "name": "sandwichmaxxing.com",
+    "description": "crushing sandos, wheeling slams",
+    "language": "Astro",
+    "url": "https://github.com/jyoungblood/sandwichmaxxing.com",
+    "createdAt": "2026-08-13T19:42:59Z"
+  },
+  {
+    "id": "jyoungblood/astro-arena",
+    "name": "astro-arena",
+    "description": "Astro content loader for the Are.na v3 API",
+    "language": "TypeScript",
+    "url": "https://github.com/jyoungblood/astro-arena",
+    "createdAt": "2026-08-13T16:31:25Z"
+  },
+  {
+    "id": "jyoungblood/arena-screensaver",
+    "name": "arena-screensaver",
+    "description": "macOS screensaver showing the content of any public Are.na channel",
+    "language": "Swift",
+    "url": "https://github.com/jyoungblood/arena-screensaver",
+    "createdAt": "2026-08-07T01:31:20Z"
+  },
+  {
+    "id": "vergekit/core",
+    "name": "core",
+    "description": "Verge Kit core utilities",
+    "language": "TypeScript",
+    "url": "https://github.com/vergekit/core",
+    "createdAt": "2026-07-04T21:04:37Z"
+  },
+  {
+    "id": "vergekit/create-vergekit",
+    "name": "create-vergekit",
+    "description": "Utility to create new Verge Kit apps via `npm create`",
+    "language": "JavaScript",
+    "url": "https://github.com/vergekit/create-vergekit",
+    "createdAt": "2026-06-27T23:01:31Z"
+  },
+  {
+    "id": "vergekit/vergekit",
+    "name": "vergekit",
+    "description": "A solid foundation for building web applications with Astro and Cloudflare Workers",
+    "language": "TypeScript",
+    "url": "https://github.com/vergekit/vergekit",
+    "createdAt": "2026-06-27T14:48:27Z"
+  },
+  {
+    "id": "jyoungblood/slashbrag.com",
+    "name": "slashbrag.com",
+    "description": "A public directory for people with /brag pages",
+    "language": "Astro",
+    "url": "https://github.com/jyoungblood/slashbrag.com",
+    "createdAt": "2026-06-05T02:11:01Z"
+  },
+  {
+    "id": "vergekit/docs",
+    "name": "docs",
+    "description": "Public documentation for Verge Kit",
+    "language": "Astro",
+    "url": "https://github.com/vergekit/docs",
+    "createdAt": "2026-06-02T14:47:51Z"
+  },
+  {
+    "id": "jyoungblood/datamix",
+    "name": "datamix",
+    "description": "Headless CMS for Cloudflare Workers",
+    "language": "TypeScript",
+    "url": "https://github.com/jyoungblood/datamix",
+    "createdAt": "2026-05-05T22:58:17Z"
+  },
+  {
+    "id": "jyoungblood/dmx-docs",
+    "name": "dmx-docs",
+    "description": null,
+    "language": "Astro",
+    "url": "https://github.com/jyoungblood/dmx-docs",
+    "createdAt": "2026-04-30T23:55:34Z"
+  },
+  {
+    "id": "jyoungblood/s3bk",
+    "name": "s3bk",
+    "description": "Bash scripts for automating MySQL and static file backups to S3-compatible storage using s3cmd.",
+    "language": "Shell",
+    "url": "https://github.com/jyoungblood/s3bk",
+    "createdAt": "2025-12-12T21:02:05Z"
+  },
+  {
+    "id": "jyoungblood/dbx",
+    "name": "dbx",
+    "description": "database exporter script",
+    "language": "Shell",
+    "url": "https://github.com/jyoungblood/dbx",
+    "createdAt": "2025-12-10T15:35:30Z"
+  },
+  {
+    "id": "jyoungblood/smokejs.com",
+    "name": "smokejs.com",
+    "description": "it's dot com",
+    "language": "JavaScript",
+    "url": "https://github.com/jyoungblood/smokejs.com",
+    "createdAt": "2025-09-23T17:31:30Z"
+  },
+  {
+    "id": "jyoungblood/darkwavejs.com",
+    "name": "darkwavejs.com",
+    "description": "darkwave docs",
+    "language": "MDX",
+    "url": "https://github.com/jyoungblood/darkwavejs.com",
+    "createdAt": "2025-08-30T17:18:44Z"
+  },
+  {
+    "id": "jyoungblood/apex-sba",
+    "name": "apex-sba",
+    "description": "Apex boilerplate using supabasic-auth",
+    "language": "Astro",
+    "url": "https://github.com/jyoungblood/apex-sba",
+    "createdAt": "2025-01-24T20:50:38Z"
+  },
+  {
+    "id": "jyoungblood/supabasic-auth",
+    "name": "supabasic-auth",
+    "description": "Complete Supabase SSR Auth flow with Astro",
+    "language": "Astro",
+    "url": "https://github.com/jyoungblood/supabasic-auth",
+    "createdAt": "2025-01-08T23:28:51Z"
+  },
+  {
+    "id": "jyoungblood/omz-themez",
+    "name": "omz-themez",
+    "description": "excellent shell themes for ohmyzsh",
+    "language": "Shell",
+    "url": "https://github.com/jyoungblood/omz-themez",
+    "createdAt": "2024-10-17T23:02:28Z"
+  },
+  {
+    "id": "jyoungblood/stereo-render",
+    "name": "stereo-render",
+    "description": "PHP abstraction functions to help more easily render views for Slim Framework. Includes support for JSON, HTML, and Blade.",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/stereo-render",
+    "createdAt": "2024-09-19T20:37:33Z"
+  },
+  {
+    "id": "jyoungblood/0x00-stereo-deploy",
+    "name": "0x00-stereo-deploy",
+    "description": "Instructions and scripts for deploying a STEREO application on a WHM-based VPS via Git pull via SSH",
+    "language": "Shell",
+    "url": "https://github.com/jyoungblood/0x00-stereo-deploy",
+    "createdAt": "2024-08-08T19:01:25Z"
+  },
+  {
+    "id": "jyoungblood/0x00-astro-deploy",
+    "name": "0x00-astro-deploy",
+    "description": "Instructions and scripts for deploying a Astro application on a WHM-based VPS via rsync",
+    "language": "Shell",
+    "url": "https://github.com/jyoungblood/0x00-astro-deploy",
+    "createdAt": "2024-08-08T18:34:48Z"
+  },
+  {
+    "id": "jyoungblood/0x00-11ty-deploy",
+    "name": "0x00-11ty-deploy",
+    "description": "rsync deploy script for 11ty",
+    "language": "Shell",
+    "url": "https://github.com/jyoungblood/0x00-11ty-deploy",
+    "createdAt": "2024-06-18T21:39:12Z"
+  },
+  {
+    "id": "jyoungblood/s3-client",
+    "name": "s3-client",
+    "description": "Standalone Amazon S3 REST client for PHP/CURL",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/s3-client",
+    "createdAt": "2024-04-29T13:58:00Z"
+  },
+  {
+    "id": "jyoungblood/pocketdocs",
+    "name": "pocketdocs",
+    "description": "Attractive template for writing single-page documentation with semantic HTML",
+    "language": "HTML",
+    "url": "https://github.com/jyoungblood/pocketdocs",
+    "createdAt": "2024-03-29T00:33:14Z"
+  },
+  {
+    "id": "jyoungblood/0x00-laravel-deploy",
+    "name": "0x00-laravel-deploy",
+    "description": "Streamlined deployment instructions & CI/CD scripts for Laravel on a WHM-based VPS",
+    "language": "Shell",
+    "url": "https://github.com/jyoungblood/0x00-laravel-deploy",
+    "createdAt": "2024-03-02T00:07:43Z"
+  },
+  {
+    "id": "jyoungblood/jquery-digital-sign",
+    "name": "jquery-digital-sign",
+    "description": "Simple digital signage solution built with jQuery and Tachyons",
+    "language": "JavaScript",
+    "url": "https://github.com/jyoungblood/jquery-digital-sign",
+    "createdAt": "2023-08-01T23:19:54Z"
+  },
+  {
+    "id": "jyoungblood/slime-docs",
+    "name": "slime-docs",
+    "description": null,
+    "language": "HTML",
+    "url": "https://github.com/jyoungblood/slime-docs",
+    "createdAt": "2023-07-29T23:15:37Z"
+  },
+  {
+    "id": "jyoungblood/vphp.dev",
+    "name": "vphp.dev",
+    "description": "Showcase of vanilla PHP utility libraries",
+    "language": "Astro",
+    "url": "https://github.com/jyoungblood/vphp.dev",
+    "createdAt": "2023-04-28T21:55:17Z"
+  },
+  {
+    "id": "jyoungblood/dw-utilities-php",
+    "name": "dw-utilities-php",
+    "description": null,
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/dw-utilities-php",
+    "createdAt": "2023-04-15T16:54:10Z"
+  },
+  {
+    "id": "jyoungblood/dw-utilities-js",
+    "name": "dw-utilities-js",
+    "description": null,
+    "language": null,
+    "url": "https://github.com/jyoungblood/dw-utilities-js",
+    "createdAt": "2023-04-15T16:52:57Z"
+  },
+  {
+    "id": "jyoungblood/slime-demo",
+    "name": "slime-demo",
+    "description": "Examples of cool things you can do with Slime",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/slime-demo",
+    "createdAt": "2022-05-26T22:47:19Z"
+  },
+  {
+    "id": "jyoungblood/slime",
+    "name": "slime",
+    "description": "Starter kit for building web apps with Slim 4",
+    "language": "HTML",
+    "url": "https://github.com/jyoungblood/slime",
+    "createdAt": "2022-05-26T16:25:00Z"
+  },
+  {
+    "id": "jyoungblood/slime-render",
+    "name": "slime-render",
+    "description": "Helper functions to easily render views for Slim Framework with Handlebars (LightnCandy).",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/slime-render",
+    "createdAt": "2022-05-06T15:17:03Z"
+  },
+  {
+    "id": "jyoungblood/http-request",
+    "name": "http-request",
+    "description": "Vanilla PHP functions to handle sending and receiving HTTP requests with CURL.",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/http-request",
+    "createdAt": "2022-05-06T15:10:07Z"
+  },
+  {
+    "id": "jyoungblood/cookie",
+    "name": "cookie",
+    "description": "Vanilla PHP functions to more easily handle cookie operations.",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/cookie",
+    "createdAt": "2022-05-06T15:05:10Z"
+  },
+  {
+    "id": "jyoungblood/x-utilities",
+    "name": "x-utilities",
+    "description": "Collection of standalone utility functions to help do things faster with PHP.",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/x-utilities",
+    "createdAt": "2022-05-06T14:59:41Z"
+  },
+  {
+    "id": "jyoungblood/dbkit",
+    "name": "dbkit",
+    "description": "Vanilla PHP functions to handle database connection and CRUD operations with PDO.",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/dbkit",
+    "createdAt": "2022-05-04T23:00:31Z"
+  },
+  {
+    "id": "jyoungblood/slime-utilities",
+    "name": "slime-utilities",
+    "description": "Abstraction functions to promote a fast and easy development workflow with Slim.",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/slime-utilities",
+    "createdAt": "2022-04-25T00:23:38Z"
+  },
+  {
+    "id": "jyoungblood/0x00-svelte-auth",
+    "name": "0x00-svelte-auth",
+    "description": "functional implementation of cross-domain cookie-based jwt auth with sveltekit",
+    "language": "HTML",
+    "url": "https://github.com/jyoungblood/0x00-svelte-auth",
+    "createdAt": "2022-03-06T14:01:34Z"
+  },
+  {
+    "id": "jyoungblood/csspentagram",
+    "name": "csspentagram",
+    "description": "It's a pentagram, made with CSS 𖤐",
+    "language": "HTML",
+    "url": "https://github.com/jyoungblood/csspentagram",
+    "createdAt": "2022-01-04T18:49:57Z"
+  },
+  {
+    "id": "jyoungblood/stereotk.com",
+    "name": "stereotk.com",
+    "description": "STEREO docs",
+    "language": "MDX",
+    "url": "https://github.com/jyoungblood/stereotk.com",
+    "createdAt": "2022-01-04T18:47:28Z"
+  },
+  {
+    "id": "jyoungblood/0x00",
+    "name": "0x00",
+    "description": "Personal reference - notes & checklists for VPS deployment of various applications",
+    "language": "Python",
+    "url": "https://github.com/jyoungblood/0x00",
+    "createdAt": "2021-12-27T17:25:06Z"
+  },
+  {
+    "id": "jyoungblood/slabjs",
+    "name": "slabjs",
+    "description": "Starter kit for building APIs w/ Express.js",
+    "language": "JavaScript",
+    "url": "https://github.com/jyoungblood/slabjs",
+    "createdAt": "2021-12-23T20:56:04Z"
+  },
+  {
+    "id": "jyoungblood/scratch",
+    "name": "scratch",
+    "description": "Blank slate for starting static web sites with Apache",
+    "language": "HTML",
+    "url": "https://github.com/jyoungblood/scratch",
+    "createdAt": "2021-12-23T20:54:47Z"
+  },
+  {
+    "id": "jyoungblood/stereo",
+    "name": "stereo",
+    "description": "A pragmatic toolkit for internet makers",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/stereo",
+    "createdAt": "2021-12-23T20:51:19Z"
+  },
+  {
+    "id": "jyoungblood/smoke.js.org",
+    "name": "smoke.js.org",
+    "description": "demo & docs for smoke.js",
+    "language": "JavaScript",
+    "url": "https://github.com/jyoungblood/smoke.js.org",
+    "createdAt": "2020-04-21T15:20:29Z"
+  },
+  {
+    "id": "jyoungblood/darkwave",
+    "name": "darkwave",
+    "description": "Web application development kit for Astro",
+    "language": "TypeScript",
+    "url": "https://github.com/jyoungblood/darkwave",
+    "createdAt": "2017-02-28T18:04:19Z"
+  },
+  {
+    "id": "jyoungblood/jyoungblood.github.io",
+    "name": "jyoungblood.github.io",
+    "description": "OSS garden and demos collection",
+    "language": "HTML",
+    "url": "https://github.com/jyoungblood/jyoungblood.github.io",
+    "createdAt": "2014-10-25T20:36:35Z"
+  },
+  {
+    "id": "jyoungblood/lexxi",
+    "name": "lexxi",
+    "description": "Starter kit for quickly developing web applications with Node/Express (and friends)",
+    "language": "JavaScript",
+    "url": "https://github.com/jyoungblood/lexxi",
+    "createdAt": "2014-03-30T23:46:36Z"
+  },
+  {
+    "id": "jyoungblood/base16-chalk-dark",
+    "name": "base16-chalk-dark",
+    "description": "Port of the Base16 Chalk Dark TextMate theme.",
+    "language": "CSS",
+    "url": "https://github.com/jyoungblood/base16-chalk-dark",
+    "createdAt": "2014-03-14T22:46:01Z"
+  },
+  {
+    "id": "jyoungblood/smoke-themes",
+    "name": "smoke-themes",
+    "description": "themes for smoke.js alert system",
+    "language": null,
+    "url": "https://github.com/jyoungblood/smoke-themes",
+    "createdAt": "2013-04-29T20:32:56Z"
+  },
+  {
+    "id": "jyoungblood/stereo-legacy",
+    "name": "stereo-legacy",
+    "description": "Literally the easiest way to make web sites with PHP",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/stereo-legacy",
+    "createdAt": "2013-04-04T00:21:53Z"
+  },
+  {
+    "id": "jyoungblood/smoke.js",
+    "name": "smoke.js",
+    "description": "framework-agnostic styled alert system for javascript",
+    "language": "JavaScript",
+    "url": "https://github.com/jyoungblood/smoke.js",
+    "createdAt": "2011-07-08T04:25:23Z"
+  },
+  {
+    "id": "jyoungblood/tigershark",
+    "name": "tigershark",
+    "description": "flat file key/val store for php",
+    "language": "PHP",
+    "url": "https://github.com/jyoungblood/tigershark",
+    "createdAt": "2010-11-30T21:30:11Z"
+  },
+  {
+    "id": "jyoungblood/fashion-camp",
+    "name": "fashion-camp",
+    "description": "fashionable .seestyle theme for coda",
+    "language": null,
+    "url": "https://github.com/jyoungblood/fashion-camp",
+    "createdAt": "2010-08-17T16:46:18Z"
+  }
+]
