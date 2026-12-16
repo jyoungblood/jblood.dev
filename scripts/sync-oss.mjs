@@ -20,7 +20,7 @@ async function list(source) {
 const records = (await Promise.all(sources.map(list))).flat();
 const repos = new Map();
 for (const r of records) {
-  if (r.visibility !== 'public' || r.archived || r.name === '.github') continue;
+  if (r.visibility !== 'public' || r.fork || r.archived || r.name === '.github') continue;
   repos.set(r.full_name, {
     id: r.full_name,
     name: r.name,

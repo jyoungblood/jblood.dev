@@ -1,6 +1,7 @@
 ---
 import { icons } from '@iconify-json/heroicons';
 interface Props { name: string }
-const icon = icons.icons[Astro.props.name + '-16-solid'];
+const { name } = Astro.props;
+const icon = icons.icons[name + '-16-solid'];
 ---
-<svg aria-hidden="true" viewBox="0 0 16 16" class="size-4 shrink-0 fill-current" set:html={icon.body} />
+<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="shrink-0 fill-current" set:html={icon.body} />

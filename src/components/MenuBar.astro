@@ -1,30 +1,35 @@
 ---
 import { apps, shortcuts, ids } from '../apps';
+import AppIcon from './AppIcon.astro';
 import Glyph from './Glyph.astro';
+const windowActions = [
+  ['desktop', 'Show desktop'],
+  ['arrange', 'Arrange windows'],
+  ['reset', 'Reset'],
+];
 ---
 <nav class="menubar" aria-label="Main">
   <details>
-    <summary class="brand"><span class="mark"></span>bloodOS</summary>
+    <summary class="brand" aria-label="bloodOS"><span class="mark"></span></summary>
     <div class="menu">
       <button type="button" data-open="system">About bloodOS</button>
-      <button type="button" data-open="theme">Appearance…</button>
+      <button type="button" data-open="theme">{apps.theme.title}…</button>
       <hr />
-      <button type="button" data-action="reset">Reset window layout</button>
+      <button type="button" data-action="reset">Reset</button>
     </div>
   </details>
   <details>
     <summary>Apps</summary>
     <div class="menu">
-      {shortcuts.map(id => <button type="button" data-open={id}><Glyph name={apps[id].icon} />{apps[id].title}</button>)}
+      {shortcuts.map(id => <button type="button" data-open={id}><AppIcon app={id} />{apps[id].title}</button>)}
       <hr />
-      <button type="button" data-open="help">Quick Help</button>
+      <button type="button" data-open="help">{apps.help.title}</button>
     </div>
   </details>
   <details>
     <summary>Window</summary>
     <div class="menu">
-      <button type="button" data-action="desktop">Show desktop</button>
-      <button type="button" data-action="arrange">Arrange windows</button>
+      {windowActions.map(([action, label]) => <button type="button" data-action={action}>{label}</button>)}
       <div id="running">
         {ids.map(id => <button type="button" data-open={id}><span></span>{apps[id].title}</button>)}
       </div>
@@ -32,15 +37,18 @@ import Glyph from './Glyph.astro';
   </details>
   <button type="button" class="help-link" data-open="help">Help</button>
   <div class="spacer"></div>
-  <button type="button" data-action="search" aria-label="Search apps and content" aria-keyshortcuts="Meta+k Control+k">
-    <Glyph name="magnifying-glass" /><span>Search</span><kbd>⌘ K</kbd>
+  <button type="button" data-action="search" aria-label="Search apps and content" aria-keyshortcuts="Control+k">
+    <Glyph name="magnifying-glass" /><span>Search</span>
   </button>
-  <span class="separator"></span>
-  <button type="button" id="sound" aria-label="Sound effects" aria-pressed="false" title="Enable sound effects">
-    <Glyph name="speaker-x-mark" /><Glyph name="speaker-wave" />
-  </button>
-  <time id="clock" class="tabular-nums"></time>
 </nav>
+<div class="menu" id="desktop-menu" role="menu" aria-label="Desktop" hidden>
+  <button type="button" role="menuitem" tabindex="-1" data-open="" hidden></button>
+  {windowActions.map(([action, label]) => (
+    <button type="button" role="menuitem" tabindex="-1" data-action={action}>{label}</button>
+  ))}
+  <hr />
+  <button type="button" role="menuitem" tabindex="-1" data-open="theme">{apps.theme.title}…</button>
+</div>
 <dialog id="launcher" aria-label="Launcher">
   <div class="search-line">
     <Glyph name="magnifying-glass" />

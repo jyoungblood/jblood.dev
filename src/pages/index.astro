@@ -1,52 +1,80 @@
 ---
 import '@fontsource/commit-mono/latin-400.css';
 import '@fontsource/commit-mono/latin-600.css';
+import '@fontsource/commit-mono/latin-700.css';
 import '../styles/global.css';
-import '../styles/art.css';
 import { apps, shortcuts, ids } from '../apps';
-import { presets } from '../scripts/palettes';
+import { defaults, presets, themeKey } from '../scripts/palettes';
+import { layoutKey } from '../scripts/layout';
 import MenuBar from '../components/MenuBar.astro';
-import DesktopArt from '../components/DesktopArt.astro';
 import Window from '../components/Window.astro';
+import AppIcon from '../components/AppIcon.astro';
 import Glyph from '../components/Glyph.astro';
-import Buddy from '../components/Buddy.astro';
 import Repositories from '../components/Repositories.astro';
 import Collections from '../components/Collections.astro';
 import Appearance from '../components/Appearance.astro';
 import Plotter from '../components/Plotter.astro';
 ---
 <!doctype html>
-<html lang="en" class="antialiased" style={Object.entries(presets.Cloud).map(([key,value]) => `--${key}:${value}`).join(';')}>
+<html lang="en" style={Object.entries(presets.Acme).map(([key,value]) => `--${key}:${value}`).join(';')}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Jonathan Youngblood’s software, open source projects and experiments. Explore the bloodOS desktop." />
     <title>bloodOS — Jonathan Youngblood</title>
+    <style is:inline>
+      html[data-restoring] #desktop:not([data-ready]) { visibility: hidden }
+    </style>
+    <script define:vars={{ layoutKey, themeKey }}>
+      // Set the saved typeface before the menu and desktop first paint.
+      try {
+        if (JSON.parse(localStorage.getItem(themeKey) || 'null')?.font === 'sans') {
+          document.documentElement.dataset.font = 'sans';
+        }
+      } catch {}
+      // Gate only returning visits. Keep the desktop measurable during restoration.
+      try {
+        if (localStorage.getItem(layoutKey)) {
+          const root = document.documentElement;
+          root.dataset.restoring = '';
+          // Release the static layout even if the desktop module fails to load.
+          document.addEventListener('DOMContentLoaded', () => delete root.dataset.restoring, { once: true });
+        }
+      } catch {
+        // With storage blocked, the default layout is already correct.
+      }
+    </script>
     <noscript><style is:inline>
       body { height: auto; overflow: auto; }
       #desktop { display: block; overflow: visible; height: auto; }
       #desktop .pane:not([hidden]) { position: static; display: flex; width: auto; margin: 1rem; height: auto; max-height: none; }
-      #desktop :is(.shortcuts, .titlebar button, .repo-toolbar, #plotter), .menubar { display: none; }
-      #desktop .repo-list a[hidden] { display: flex !important; }
+      #desktop :is(.shortcuts, .titlebar button, #plotter), .menubar { display: none; }
     </style></noscript>
   </head>
-  <body class="dots">
+  <body data-pattern={defaults.pattern}>
     <MenuBar />
     <main id="desktop" class="isolate">
-      <canvas id="terrain" aria-hidden="true"></canvas>
+      <canvas hidden id="terrain" aria-hidden="true"></canvas>
+      <div class="selection-area" aria-hidden="true"><div class="marquee" hidden></div></div>
       <nav class="shortcuts" aria-label="Desktop">
-        {shortcuts.map(id => (
-          <button type="button" data-open={id}><DesktopArt id={id} /><span>{apps[id].title}</span></button>
+        {shortcuts.filter(id => id !== 'theme').map(id => (
+          <div class="icon-slot">
+            <button type="button" data-open={id}>
+              <AppIcon app={id} desktop />
+              <span>{apps[id].title}</span>
+            </button>
+          </div>
         ))}
+      </nav>
+      <nav hidden class="tray" aria-label="Minimized windows">
+        {ids.map(id => <button type="button" data-open={id} hidden><AppIcon app={id} />{apps[id].title}</button>)}
       </nav>
       <Window id="whoami">
         <div class="scroll bio">
-          <Buddy />
           <div>
-            <h1>Jonathan Youngblood</h1>
-            <p>Software developer &amp; designer</p>
-            <p>I build web apps, internal tools, and open source software. I also like making little experiments like this one.</p>
+            <h1>JONATHAN YOUNGBLOOD</h1>
+            <p>DEVELOPER, DESIGNER, DEGENERATE</p>
           </div>
         </div>
         <div class="links">
@@ -64,28 +92,22 @@ import Plotter from '../components/Plotter.astro';
           <div class="system-logo"><span class="mark"></span>bloodOS</div>
           <p>Version 0.1 · Jonathan Youngblood</p>
           <article><h3>Changelog</h3>
-            <p>First desktop release. Browse open source projects, draw a curve in Plotter, or change the system colors in Appearance.</p>
+            <p>First desktop release. Browse open source projects, generate a drawing in {apps.plotter.title}, or change the system colors in {apps.theme.title}.</p>
           </article>
           <div class="flex flex-wrap gap-2">
-            <button type="button" class="control" data-open="theme">Appearance…</button>
-            <button type="button" class="control" data-open="help">Quick Help</button>
+            <button type="button" class="control" data-open="theme">{apps.theme.title}…</button>
+            <button type="button" class="control" data-open="help">{apps.help.title}</button>
           </div>
         </div>
       </Window>
       <Window id="help">
         <div class="scroll reading">
-          <h3>Getting around</h3>
-          <p>Click a desktop icon or use Apps to open a window. On smaller screens, use the Window menu to switch apps.</p>
-          <p>Drag a title bar to move a window, double-click to maximize, or drag the striped corner to resize.</p>
-          <p>Minimized apps appear along the bottom. Choose Reset window layout under bloodOS to start over.</p>
-          <p><kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd> searches apps and content. Use the arrow keys and Enter to open a result. Escape dismisses a menu or search.</p>
-          <button type="button" class="control" data-action="search">Open search</button>
+          <h3>First time using a computer?</h3>
+          <p>Well you clicked 'Help', so you’ve got the clicking part down. Drag this window by the title bar and you're all set!</p>
+          <p><kbd id="search-shortcut">Ctrl K</kbd> opens search. <kbd>Esc</kbd> closes it.</p>
         </div>
       </Window>
     </main>
-    <nav hidden class="tray" aria-label="Minimized windows">
-      {ids.map(id => <button type="button" data-open={id} hidden><Glyph name={apps[id].icon} />{apps[id].title}</button>)}
-    </nav>
     <script>
       import '../scripts/desktop';
       import '../scripts/appearance';

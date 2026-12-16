@@ -1,0 +1,27 @@
+---
+import Glyph from './Glyph.astro';
+
+interface Props {
+  name: string;
+  description?: string;
+  meta?: string | null;
+  url?: string;
+  featured?: boolean;
+  keywords?: string;
+}
+
+const { name, description, meta, url, featured, keywords } = Astro.props;
+const href = url && /^https?:\/\//i.test(url) ? url : undefined;
+const Row = href ? 'a' : 'article';
+const attributes = href ? { href, target: '_blank', rel: 'noopener' } : { tabindex: -1 };
+---
+<Row class="directory-row" data-name={name} data-keywords={keywords} {...attributes}>
+  <span class="directory-detail">
+    <strong>{name}{featured && (
+      <span class="directory-star" role="img" aria-label="Featured"><Glyph name="star" /></span>
+    )}</strong>
+    {description && <span>{description}</span>}
+  </span>
+  {meta && <span class="directory-meta">{meta}</span>}
+  {href && <Glyph name="arrow-up-right" />}
+</Row>

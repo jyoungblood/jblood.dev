@@ -16,14 +16,6 @@
     "createdAt": "2026-12-08T18:04:38Z"
   },
   {
-    "id": "jyoungblood/awesome-laravel-rust",
-    "name": "awesome-laravel-rust",
-    "description": "A curated list of crates, tools and articles for Laravel Rust.",
-    "language": null,
-    "url": "https://github.com/jyoungblood/awesome-laravel-rust",
-    "createdAt": "2026-12-07T18:23:44Z"
-  },
-  {
     "id": "jyoungblood/laravel-brain-rust",
     "name": "laravel-brain-rust",
     "description": "Visualize your Laravel Rust application's request lifecycle as an interactive graph",

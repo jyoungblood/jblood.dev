@@ -1,0 +1,78 @@
+---
+import type { App } from '../apps';
+
+interface Props { app: App; desktop?: boolean }
+const { app, desktop } = Astro.props;
+
+// The 16px versions are cut separately so the fine details stay legible in the chrome.
+const small = {
+  whoami: 'M1 2h14v11H9v1h3v1H4v-1h3v-1H1z M3 4v7h10V4z M4 5h2v1h1v1h1v1H7v1H6v1H4V9h1V8h1V7H5V6H4z M8 9h4v1H8z',
+  oss: 'M8 3 3 1 0 5l2 1-2 3 2 1v3l6 3 6-3v-3l2-1-2-3 2-1-3-4z M3 3 2 5l5 2v-2z M13 3l1 2-5 2V5z M3 7 2 9l4 1 1-2z M13 7l1 2-4 1-1-2z M3 11v1l4 2v-3l-1 1z',
+  projects: 'M1 3h6l2 2h5v2h2l-2 7H1z M2 4v6l1-3h10V6H8L6 4z M4 8l-1 5h10l1-5z',
+  log: 'M3 1h11v14H3V1z M5 2v11h8V2z M1 3h5v1H1z M1 6h5v1H1z M1 9h5v1H1z M1 12h5v1H1z M7 4h5v1H7z M7 6h5v1H7z M7 8h4v1H7z',
+  plotter: 'M4 1h8v3h3v8h-3v3H4v-3H1V4h3z M5 2v2h6V2z M2 6v4h2V8h8v2h2V6z M5 9v5h6V9z M6 12l2-2 2 2v1H6z',
+  theme: 'M1 3h3V1h4v2h7v1H8v2H4V4H1z M5 2v3h2V2z M1 8h8V6h4v2h2v1h-2v2H9V9H1z M10 7v3h2V7z M1 12h3v-2h4v2h7v1H8v2H4v-2H1z M5 11v3h2v-3z',
+  system: 'M3 1h10v2h2v10h-2v2H3v-2H1V3h2z M7 3h2v2H7z M6 6h3v6h1v1H6v-1h1V7H6z',
+  help: 'M1 1h14v11H8l-4 4v-4H1z M5 3h6v4H9v1H7V6h2V4H7v1H5z M7 9h2v2H7z',
+} satisfies Record<App, string>;
+const shade = 'url(#shade-' + app + ')';
+const desktopSize = 36;
+---
+{desktop ? (
+  <svg aria-hidden="true" width={desktopSize} height={desktopSize} viewBox="0 0 32 32" shape-rendering="crispEdges"
+    fill="white" stroke="black" stroke-width="1.5" stroke-linejoin="round">
+    <defs>
+      <pattern id={'shade-' + app} width="2" height="2" patternUnits="userSpaceOnUse"
+        patternTransform={`scale(${32 / desktopSize})`} stroke="none">
+        <path fill="white" d="M0 0h2v2H0z" />
+        <path fill="black" d="M0 0h1v1H0zM1 1h1v1H1z" />
+      </pattern>
+    </defs>
+    {app === 'whoami' && <>
+      <path fill={shade} d="M3 6 13 1l16 5v15l-10 5L3 21z" />
+      <path d="M3 6 13 1l16 5-10 5zM3 6l16 5v15L3 21z" />
+      <path fill="black" d="M6 10l10 3v8L6 18z" />
+      <path stroke="white" stroke-width="1" fill="none" d="m7.5 12 2 3-2 1m4 1 3 1" />
+      <path d="M22 12v5m3-6v5" />
+      <path fill={shade} d="M2 25l7-4 16 5-7 5-16-5z" />
+      <path d="M2 24l6-3 16 5-6 3z" />
+      <path stroke-width="1" d="m7 23 12 4" />
+    </>}
+    {app === 'oss' && <>
+      <path d="M5 10 9 3l7 4 8-4 4 7-12 6z" />
+      <path fill="black" d="M5 10l11-4 11 4v15l-11 6-11-6z" />
+      <path d="M5 10l11 5v15L5 24z" />
+      <path fill={shade} d="m16 15 11-5v14l-11 6z" />
+      <path d="M5 10 1 16l11 5 4-6 4 6 11-5-4-6-11 5z" />
+      <path stroke-width="2" d="m8 22 4 2" />
+    </>}
+    {app === 'projects' && <>
+      <path fill={shade} d="M2 8 11 4l4 2 1 2 10 4v13l-7 4-17-7z" />
+      <path d="M5 11 14 6l15 6v11l-10 5-14-6z" />
+      <path d="M4 14 14 9l15 6v8l-10 5-15-6z" />
+      <path fill={shade} d="m2 12 17 7 11-5-2 10-10 6-16-7z" />
+      <path d="M2 11l6 2 2 3 10 4-2 10-15-7z" />
+      <path d="m6 17 7 3" />
+    </>}
+    {app === 'log' && <>
+      <path fill={shade} d="M4 16 12 3l17 7v5L18 30 4 24z" />
+      <path d="m4 20 10-17 15 7-11 16z" />
+      <path d="M4 20v4l14 6v-4z" />
+      <path stroke-width="2" d="m11 3 4 3M9 6l4 3M7 9l4 3m-6 0 4 3m-6 0 4 3" />
+      <path d="m16 10 8 3m-10 0 8 3m-10 0 5 2" />
+    </>}
+    {app === 'plotter' && <>
+      <path d="M8 11 17 1l12 5-8 11z" />
+      <path fill={shade} d="M2 11l10-5 18 7v9l-10 5-18-7z" />
+      <path d="m2 11 10-5 18 7-10 5zM2 11l18 7v9L2 20z" />
+      <path d="m7 11 14 5M5 16l12 5" stroke-width="2" />
+      <path d="M6 17 17 21l-1 5-4 5-11-5 4-5z" />
+      <path fill="none" stroke-width="1" d="M6 25l5-3 1 5z" />
+      <path fill="black" d="M13 9l4 1v5l-2 2-2-3z" />
+    </>}
+  </svg>
+) : (
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges">
+    <path fill-rule="evenodd" d={small[app]} />
+  </svg>
+)}

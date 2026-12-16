@@ -1,23 +1,24 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Window from './Window.astro';
+import DirectoryRow from './DirectoryRow.astro';
 import Glyph from './Glyph.astro';
 const projects = await getCollection('projects');
 const posts = (await getCollection('microblog', ({data}) => data.status === 'published'))
   .sort((a,b) => Number(b.data.publishedAt) - Number(a.data.publishedAt));
 ---
 <Window id="projects">
-  <div class="scroll reading">
+  <div class:list={['scroll', { reading: !projects.length }]}>
     {projects.map(({data}) => (
-      <article tabindex="-1" data-name={data.title}>
-        <h3>{data.url && /^https?:\/\//i.test(data.url) ?
-          <a href={data.url} target="_blank" rel="noopener">{data.title} <Glyph name="arrow-up-right" /></a> : data.title}</h3>
-        <p>{data.synopsis}</p>
-        <small>{[data.client, data.yearRange || data.year].filter(Boolean).join(' · ')}</small>
-      </article>
+      <DirectoryRow
+        name={data.title}
+        url={data.url}
+        description={data.synopsis}
+        meta={[data.client, data.yearRange || data.year].filter(Boolean).join(' · ')}
+      />
     ))}
     {!projects.length && <div class="empty"><h3>No selected projects yet</h3>
-      <button type="button" class="control" data-open="oss">Browse open source <Glyph name="arrow-right" /></button></div>}
+      <button type="button" class="control" data-open="oss">Browse OSS <Glyph name="arrow-right" /></button></div>}
   </div>
 </Window>
 <Window id="log">

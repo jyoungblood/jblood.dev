@@ -3,6 +3,10 @@ import { apps, ids, type App } from '../apps';
 type Entry = { name: string; type: string; keywords: string; open: () => void };
 
 export function setupSearch(show: (id: App) => void) {
+  if (navigator.platform.startsWith('Mac')) {
+    document.querySelector('#search-shortcut')!.textContent = '⌘ K';
+    document.querySelector('[data-action="search"]')!.setAttribute('aria-keyshortcuts', 'Meta+k');
+  }
   const dialog = document.querySelector<HTMLDialogElement>('#launcher')!;
   const input = dialog.querySelector('input')!;
   const results = dialog.querySelector<HTMLElement>('#results')!;
@@ -17,9 +21,9 @@ export function setupSearch(show: (id: App) => void) {
     entries.push({
       name: item.dataset.name!,
       type: id === 'oss' ? 'GitHub ↗' : apps[id].title,
-      keywords: item.title + ' ' + item.textContent,
+      keywords: (item.dataset.keywords ?? '') + ' ' + item.textContent,
       open() {
-        if (item instanceof HTMLAnchorElement) item.click();
+        if (id === 'oss' && item instanceof HTMLAnchorElement) item.click();
         else {
           show(id);
           item.focus();

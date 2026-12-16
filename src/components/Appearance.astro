@@ -1,12 +1,21 @@
 ---
+import { apps } from '../apps';
 import Window from './Window.astro';
 import Glyph from './Glyph.astro';
-import { presets } from '../scripts/palettes';
+import { defaults, presets } from '../scripts/palettes';
 ---
 <Window id="theme">
   <div class="scroll preferences">
     <section>
-      <h3>Appearance</h3>
+      <h3>{apps.theme.title}</h3>
+      <fieldset>
+        <legend>Font</legend>
+        <div class="flex flex-wrap gap-3">
+          {Object.entries({mono: 'Monospace', sans: 'Sans-serif'}).map(([value, label]) => (
+            <label class="toggle"><input type="radio" name="font" value={value} checked={value === defaults.font} />{label}</label>
+          ))}
+        </div>
+      </fieldset>
       <fieldset class="presets">
         <legend>Presets</legend>
         {Object.entries(presets).map(([name, colors]) => (
@@ -15,16 +24,23 @@ import { presets } from '../scripts/palettes';
       </fieldset>
       <fieldset class="colors">
         <legend>Colors</legend>
-        {Object.entries(presets.Cloud).map(([name, value]) =>
+        {Object.entries(presets.Acme).map(([name, value]) =>
           <label><input type="color" name={name} value={value} />{name}<output>{value}</output></label>)}
       </fieldset>
-      <label class="toggle"><input type="checkbox" name="landscape" checked />Wireframe landscape</label>
-      <label class="toggle"><input type="checkbox" name="grid" checked />Dot grid</label>
+      <fieldset>
+        <legend>Desktop pattern</legend>
+        <div class="flex flex-wrap gap-3">
+          {Object.entries({grid: 'Grid', scanlines: 'Scanlines', dots: 'Dots', plain: 'Plain'}).map(([value, label]) => (
+            <label class="toggle"><input type="radio" name="pattern" value={value} checked={value === defaults.pattern} />{label}</label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="toggle"><input type="checkbox" name="landscape" />Wireframe landscape</label>
     </section>
     <section class="sampler">
       <h3>Kitchen sink</h3>
       <div class="sample-frame">
-        <div class="titlebar"><span class="ridges"></span>Preview<span class="ridges"></span></div>
+        <div class="titlebar"><Glyph name="window" />Preview</div>
         <div class="p-3">
           <h3>System type</h3>
           <p>The quick brown fox jumps over the lazy dog.</p>
@@ -52,7 +68,7 @@ import { presets } from '../scripts/palettes';
   </div>
 </Window>
 <dialog id="sample-dialog">
-  <div class="titlebar"><span class="ridges"></span>bloodOS<span class="ridges"></span></div>
+  <div class="titlebar"><span class="mark"></span>bloodOS</div>
   <form method="dialog" class="grid gap-4 p-5">
     <p>This is a sample dialog.</p>
     <button type="submit" class="control justify-self-end">OK</button>

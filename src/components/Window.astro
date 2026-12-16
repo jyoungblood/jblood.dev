@@ -1,5 +1,6 @@
 ---
 import { apps, type App } from '../apps';
+import AppIcon from './AppIcon.astro';
 import Glyph from './Glyph.astro';
 interface Props { id: App }
 const { id } = Astro.props;
@@ -7,12 +8,11 @@ const { title } = apps[id];
 ---
 <section class="pane" id={id} tabindex="-1" data-active={id === 'whoami' ? '' : undefined} aria-labelledby={id + '-title'} hidden={!['whoami','oss','plotter'].includes(id)}>
   <header class="titlebar">
-    <button type="button" data-control="close" aria-label={'Close ' + title} title="Close"><Glyph name="x-mark" /></button>
-    <span class="ridges"></span>
+    <AppIcon app={id} />
     <h2 id={id + '-title'}>{title}</h2>
-    <span class="ridges"></span>
-    <button type="button" data-control="minimize" aria-label={'Minimize ' + title} title="Minimize"><Glyph name="minus" /></button>
-    <button type="button" data-control="zoom" aria-label={'Maximize ' + title} title="Maximize"><span></span></button>
+    <button type="button" data-control="minimize" aria-label={'Minimize ' + title}><Glyph name="minus" /></button>
+    <button type="button" data-control="zoom" aria-label={'Maximize ' + title}><span></span></button>
+    <button type="button" data-control="close" aria-label={'Close ' + title}><Glyph name="x-mark" /></button>
   </header>
   <div class="inside"><slot /></div>
   <span class="resize" aria-hidden="true"></span>

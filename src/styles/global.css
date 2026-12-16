@@ -1,39 +1,60 @@
 @import "tailwindcss";
 @import "./apps.css";
 
-@font-face {
-  font-family: InterVariable;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
-}
 @theme {
-  --font-sans: InterVariable, system-ui, sans-serif;
   --font-mono: 'Commit Mono', ui-monospace, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Avenir Next', Avenir, 'Helvetica Neue', Helvetica, Ubuntu, Roboto, Noto, 'Segoe UI', Arial, sans-serif;
 }
 :root {
-  --edge: 1.5px solid var(--ink);
+  --font-ui: var(--font-mono);
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --edge: 1px solid var(--ink);
   --shade: color-mix(in srgb, var(--paper) 80%, var(--ink));
-  --screen: color-mix(in srgb, var(--line) 32%, var(--paper));
+  --chrome: color-mix(in srgb, var(--desktop) 44%, var(--paper));
   --faint: color-mix(in srgb, var(--ink) 6%, var(--paper));
-  --muted: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  --muted: color-mix(in srgb, var(--ink) 86%, var(--paper));
   --rule: color-mix(in srgb, var(--ink) 22%, transparent);
   --selection: color-mix(in srgb, var(--accent) 48%, var(--paper));
-  --bar: 39px;
-  --offset: 4px;
+  --marquee: #ff1685;
+  --bar: 29px;
+  --title-height: 29px;
+  --status-height: 29px;
+  --row-height: 44px;
 }
+:root[data-font="sans"] { --font-ui: var(--font-sans) }
+code, pre, samp { font-family: inherit }
+button, input, select, textarea { text-rendering: inherit }
 body {
   display: flex;
   flex-direction: column;
   height: 100dvh;
   overflow: hidden;
-  font: 14px/1.45 var(--font-sans);
-  font-feature-settings: "cv11", "ss01";
+  font: 14px/1.5 var(--font-ui);
   background: var(--desktop);
   color: var(--ink);
   accent-color: var(--line);
 }
-body.dots {
+body[data-dark-desktop] { --marquee: #ff9bd2 }
+/* Poolsuite video overlay: the top-left quarter of a 4×4 tile is opaque black. */
+body[data-pattern="grid"] .selection-area::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAEAQMAAACTPww9AAAABlBMVEUAAAAAAAClZ7nPAAAAAXRSTlMAQObYZgAAAA1JREFUCNdjOACEQAAACQgBgeEHEZ0AAAAASUVORK5CYII=");
+  background-size: 2px 2px;
+  image-rendering: pixelated;
+}
+body[data-pattern="scanlines"] {
+  background-image: repeating-linear-gradient(
+    to bottom, color-mix(in srgb, var(--ink) 4%, transparent) 0 1px, transparent 1px 4px
+  );
+}
+body[data-pattern="dots"] {
   background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 20%, transparent) .75px, transparent .95px);
   background-size: 12px 12px;
 }
@@ -44,30 +65,37 @@ button:disabled { opacity: .45; cursor: default }
 input:focus-visible { outline-offset: -1px }
 ::selection { background: var(--accent); color: var(--ink) }
 a { text-underline-offset: 3px }
-a:hover { text-decoration: underline }
-h1,h2,h3 { text-wrap: balance; font-weight: 600 }
+:where(a:hover) { text-decoration: underline }
+h1,h2,h3 { text-wrap: balance; font-weight: 700 }
 p { text-wrap: pretty }
 svg { flex-shrink: 0 }
 hr { border-color: var(--rule); margin: 4px 0 }
 
 /* System bar */
-.menubar, .tray {
+.menubar {
   position: relative;
   z-index: 1;
   flex: none;
   display: flex;
   align-items: stretch;
+  padding-inline: 8px;
+  font-size: 12px;
+  user-select: none;
+  height: var(--bar);
   background: var(--paper);
   border-bottom: var(--edge);
-  padding-inline: 12px;
-  font-weight: 500;
-  user-select: none;
 }
-.menubar { height: var(--bar) }
+.menubar > button:hover, .menubar summary:hover, .menubar details[open] summary {
+  background: var(--selection);
+}
+.menubar > button:focus-visible, .menubar summary:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -3px;
+}
 .menubar details { position: relative }
 summary { list-style: none }
 summary::-webkit-details-marker { display: none }
-.menubar :is(summary, button), .tray button, #clock, .control {
+.menubar :is(summary, button), .tray button, .control {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -75,15 +103,14 @@ summary::-webkit-details-marker { display: none }
   white-space: nowrap;
 }
 summary { height: 100% }
-.brand { font-weight: 730; font-size: 17px; letter-spacing: -.05em }
-.mark { display: inline-block; width: 1.23em; height: 1.23em; background: var(--ink); mask: url(/favicon.svg) center/contain no-repeat }
-.menubar :is(summary:hover, details[open] summary, button:hover), .tray button:hover { background: var(--selection) }
+.menubar :is(summary, button) { padding-inline: 10px; gap: 6px }
+.brand { font-size: 14px }
+.mark { display: inline-block; width: 1.23em; height: 1.23em; background: currentColor; mask: url(/favicon.svg) center/contain no-repeat }
+.menu button:hover, .tray button:hover { background: var(--selection) }
 .menu, dialog, .pane {
   background: var(--paper);
   color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 5px;
-  box-shadow: var(--offset) var(--offset) 0 var(--ink);
+  border: var(--edge);
 }
 .menu {
   position: absolute;
@@ -93,26 +120,48 @@ summary { height: 100% }
   min-width: 204px;
   max-height: calc(100dvh - 54px);
   overflow-y: auto;
-  border-radius: 0 0 4px 4px;
 }
-.menu button { display: flex; width: 100%; height: 32px; font-weight: 450 }
+.menu button { display: flex; align-items:center; width: 100%; height: 32px; font-weight: 400 }
+#desktop-menu {
+  position: fixed;
+  z-index: 2;
+  min-width: min(178px, 95vw);
+  font-size: 12px;
+}
+#desktop-menu button { padding-inline:10px; outline-offset:-2px }
 #running:not(:has(button:not([hidden]))) { display: none }
 #running { border-top: 1px solid var(--rule); padding-top: 4px; margin-top: 4px }
 #running span { width: 1em }
 .spacer { flex: 1 }
-.separator { align-self: center; height: 17px; width: 1px; background: var(--rule) }
 kbd, .search-line button {
   padding: 2px 5px;
   border: 1px solid var(--rule);
-  border-radius: 4px;
-  font: 12px/1.2 var(--font-mono);
+  font: 12px/1.2 var(--font-ui);
   background: var(--faint);
 }
-#sound[aria-pressed=true] svg:first-child, #sound[aria-pressed=false] svg:last-child { display:none }
-#clock { font: 14px var(--font-mono); gap: 13px; padding-left: 5px }
-#clock::before { content: attr(data-date) }
-.tray { border-block: var(--edge) 0; height: 36px; overflow-x: auto }
-.tray button { border-right: 1px solid var(--rule) }
+/* Minimized windows sit on the desktop without changing the work area. */
+.tray {
+  position: absolute;
+  left: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  max-width: calc(100% - 24px);
+  display: flex;
+  border: var(--edge);
+  background: var(--chrome);
+  font-size: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tray:focus-within { z-index: 10 }
+.tray button {
+  text-transform: uppercase;
+  flex: none;
+  height: calc(var(--bar) - 5px);
+  padding-inline: 7px 10px;
+  gap: 5px;
+  outline-offset: -3px;
+}
+.tray button:not([hidden]) ~ button { border-left: var(--edge) }
 
 /* Desktop geometry. Keep even user-positioned windows within the work area. */
 #desktop {
@@ -120,26 +169,73 @@ kbd, .search-line button {
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  --start: max(124px, 50% - 475px);
-  --top: max(24px, (100% - 564px) * .39);
+  --start: max(162px, 50% - 434px);
+  --bio-height: 160px;
+  --top: max(24px, (100% - var(--bio-height) - 284px) * .41);
 }
 #terrain { position: absolute; bottom: 0; width: 100%; height: 37%; opacity: .62; pointer-events:none }
+.selection-area { position:absolute; inset:0; touch-action:pinch-zoom; user-select:none }
+.marquee {
+  position:absolute;
+  pointer-events:none;
+  border:1px solid var(--marquee);
+  background:color-mix(in srgb, var(--marquee) 9%, transparent);
+}
+/* Keep a grid slot for each icon so dragging one never moves its neighbors. */
 .shortcuts {
+  --icon-width: 96px;
+  --icon-height: 60px;
   position: absolute;
-  inset: clamp(12px, 3vh, 36px) auto 10px clamp(10px, 1.5vw, 38px);
+  inset: 14px 10px 48px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, var(--icon-height));
+  grid-auto-columns: var(--icon-width);
+  place-content: start;
+  gap: 12px 4px;
+  pointer-events: none;
+}
+.icon-slot { display: grid; place-items: center }
+.shortcuts button {
+  width: var(--icon-width);
+  height: var(--icon-height);
   display: flex;
-  flex-flow: column wrap;
-  gap: clamp(6px, 2.5dvh, 32px) 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 12px;
+  white-space: nowrap;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
 }
-.shortcuts button { width: 100px; min-height: 74px; display: grid; justify-items:center; align-content:center; gap: 6px }
-.shortcuts button > span:last-child {
-  font: 600 13px/1.4 var(--font-mono);
-  padding: 1px 5px;
-  background: var(--paper);
-  border-radius: 2px;
+.shortcuts button[data-placed] {
+  position: absolute;
+  left: clamp(0px, var(--x), 100% - var(--icon-width));
+  top: clamp(0px, var(--y), 100% - var(--icon-height));
 }
-.shortcuts button:is(:hover,:focus-visible) > span:last-child { background: var(--accent) }
-.shortcuts button:active .object { translate: 0 2px }
+.shortcuts button span {
+  text-transform: uppercase;
+  padding: 1px 2px 0;
+  color: #fff;
+  background: #333;
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .shortcuts button span {
+    text-box: trim-both cap alphabetic;
+    padding-block: 2px;
+  }
+}
+.shortcuts button:is(:focus-visible, [aria-pressed=true], [data-dragging]) span {
+  color: #000;
+  background: #fff;
+}
+@media (hover: hover) {
+  .shortcuts button:hover span { color: #000; background: #fff }
+}
+.shortcuts button[data-dragging] { z-index: 20; cursor: grabbing }
 .pane {
   --width: 460px;
   --height: 366px;
@@ -157,57 +253,61 @@ kbd, .search-line button {
   overflow: hidden;
   outline: none;
 }
-#whoami { --width: 500px; --height: 254px; --left: var(--start); --above: var(--top) }
-#oss { --width: 490px; --height: 425px; --left: min(var(--start) + 536px, 100% - 516px); --above: calc(var(--top) + 103px) }
-#plotter { --width: 272px; --height: 262px; --left: calc(var(--start) + 150px); --above: calc(var(--top) + 301px) }
-#theme { --width: 626px; --height: 506px }
+#whoami { --width: 430px; --height: var(--bio-height); --left: var(--start); --above: var(--top) }
+#oss {
+  --width: 488px;
+  --height: var(--directory-height);
+  --left: min(var(--start) + 478px, 100% - 512px);
+  --above: calc(var(--top) - 54px);
+  --directory-height: calc(2px + var(--title-height) + 11 * var(--row-height) + var(--status-height));
+}
+#plotter { --width: 276px; --height: 252px; --left: calc(var(--start) + 96px); --above: calc(var(--top) + var(--bio-height) + 32px) }
+#theme { --width: 664px; --height: 524px }
 #log { --width: 540px; --height: 470px }
 #projects { --width: 504px; --height: 338px }
-#system { --width: 406px; --height: 332px }
-#help { --height: 380px }
-.pane[data-zoom] { left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none }
+#system { --width: 432px; --height: 350px }
+#help { --height: 220px }
+#help .reading { font-size: 13px }
+.pane[data-zoom] { left: 0; top: 0; width: 100%; height: 100% }
 .pane[data-zoom] .resize { display: none }
 .titlebar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 7px;
-  height: 33px;
+  gap: 9px;
+  padding-left: 9px;
+  height: var(--title-height);
   flex: none;
-  font: 600 14px var(--font-mono);
+  font: 13px var(--font-ui);
+  text-transform: uppercase;
   user-select: none;
-  background: var(--faint);
+  background: var(--chrome);
   border-bottom: var(--edge);
 }
-.pane > .titlebar { cursor: grab; touch-action: none }
+.pane > .titlebar { cursor: grab; touch-action: none; gap: 0 }
 .pane > .titlebar:active { cursor: grabbing }
 .pane[data-active] > .titlebar, .sample-frame .titlebar, dialog .titlebar { background: var(--accent) }
-.titlebar h2 { padding: 0 6px; white-space: nowrap }
-.ridges { height: 13px; flex: 1; background: repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 3px); opacity: .48 }
-.titlebar .ridges:first-of-type { margin-left: 25px }
-.pane[data-active] .ridges { opacity: 1 }
-.titlebar button {
-  display: grid;
-  place-items: center;
-  background: var(--paper);
-  border: var(--edge);
-  width: 19px;
-  height: 19px;
-  border-radius: 2px;
-}
-.titlebar button:hover { color: var(--paper); background: var(--ink); border-color: var(--ink) }
-[data-control=zoom] span { width: 10px; height: 10px; border: 1.5px solid currentColor }
+.titlebar h2 { padding-left: 7px; flex:1; white-space: nowrap; font-weight:400 }
+.pane[data-active] > .titlebar h2 { font-weight:700 }
+.titlebar button { display:grid; place-items:center; width:30px; height:100% }
+.titlebar button:focus-visible { outline-offset:-2px }
+.titlebar button:hover { color: var(--paper); background: var(--ink) }
+[data-control=zoom] span { width: 10px; height: 10px; border: 1px solid currentColor }
 [data-zoom] [data-control=zoom] span { width: 8px; height: 8px; box-shadow: 2px -2px currentColor }
 .resize {
   position: absolute;
-  bottom: 2px;
-  right: 2px;
-  width: 16px;
-  height: 16px;
+  bottom: 0;
+  right: 0;
+  width: 17px;
+  height: 17px;
   cursor: nwse-resize;
   touch-action: none;
-  background: repeating-linear-gradient(135deg, transparent 0 3px, var(--ink) 3px 4px);
-  clip-path: polygon(100% 9%,100% 100%,9% 100%);
+}
+.resize::after {
+  content: "";
+  position:absolute;
+  inset: 5px 4px 4px 5px;
+  border-right: var(--edge);
+  border-bottom: var(--edge);
 }
 .inside { display:flex; flex:1; flex-direction:column; min-height:0; container-type: inline-size }
 .scroll { min-height:0; overflow:auto; flex:1; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--shade) transparent }
@@ -216,62 +316,67 @@ kbd, .search-line button {
   align-items:center;
   flex:none;
   justify-content:space-between;
-  background:var(--faint);
-  border-top: 1px solid var(--ink);
+  background:var(--paper);
+  border-top: var(--edge);
   padding: 0 25px 0 14px;
-  min-height: 30px;
-  font: 13px var(--font-mono);
+  min-height: var(--status-height);
+  font: 13px var(--font-ui);
 }
 .status :is(a,button), .links a { display:inline-flex; gap:4px; align-items:center; min-height:28px }
 .status button:hover { text-decoration:underline; text-underline-offset:3px }
 
-@media (max-width: 1079px), (max-height: 678px) {
+@media (max-width: 1079px), (max-height: 668px) {
   #desktop:not([data-ready]) #plotter { display:none }
 }
-@media (max-width: 1150px) {
-  #whoami { --width: 455px }
-  #oss { --width: 452px; --left: calc(100% - 476px) }
-  #plotter { --left: calc(var(--start) + 90px) }
+@media (min-width:1080px) and (max-width:1135px) {
+  #whoami { --width:400px }
+  #oss { --width:472px; --left:calc(100% - 488px) }
 }
-@media (max-width: 1079px) {
-  #desktop { --top: max(15px, (100% - 716px) * .4) }
-  #oss { --height: min(425px, 100% - 308px); --above: calc(var(--top) + 282px) }
-  #plotter { --left: 20%; --above: 30% }
+@media (max-width:1079px) {
+  #desktop { --top:max(12px,(100% - var(--bio-height) - 570px) * .4) }
+  #oss { --height:min(var(--directory-height), 100% - var(--bio-height) - 32px); --above:calc(var(--top) + var(--bio-height) + 24px); --left:calc(100% - 512px) }
+  #plotter { --left:20%; --above:30% }
 }
-@media (max-height: 650px) and (min-width: 801px) {
-  .shortcuts { gap: 3px; inset-block-start: 5px }
-  #oss { --height: min(425px, 100% - 50px); --above: 200px }
+@media (max-height:540px) and (min-width:801px) {
+  .shortcuts { gap:2px; top:6px }
+  #oss { --height:min(var(--directory-height), 100% - 50px); --above:140px }
 }
-@media (max-width: 800px) {
+@media (max-width:800px) {
   #desktop:not([data-ready]) #oss { display:none }
-  :root { --bar: 46px; --offset: 3px }
-  body { font-size: 16px }
-  .menubar { padding:0 4px; font-size:14px }
-  .menubar :is(button,summary), #clock { padding-inline:8px }
-  .menubar :is(.help-link,kbd,[data-action=search] span), #clock::before, .separator { display:none }
+  .shortcuts button { gap: 2px }
+  :root { --bar:41px; --title-height:43px; --status-height:40px }
+  body { font-size:16px }
+  .menubar { padding:0 4px }
+  .menubar :is(button,summary) { padding-inline:8px }
+  .menubar :is(.help-link,[data-action=search] span) { display:none }
+  .menubar :is(.brand, [data-action=search]) { min-width:44px; justify-content:center }
   .menu button { height:42px }
   .menu { left:0 }
-  .shortcuts { inset: 12px 8px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); justify-items:center; align-content:start; gap:14px 0; overflow:auto }
-  #desktop:has(#whoami:not([hidden])) .shortcuts { top: min(342px, 60% + 18px) }
-  #desktop .pane { inset: 8px 10px 11px 8px; width:auto; height:auto }
-  #desktop #whoami { bottom:auto; height:min(315px, 60%) }
-  #desktop .pane > .titlebar { cursor:default; height:43px; gap:10px }
-  .pane > .titlebar button { width:28px; height:28px; position:relative }
-  .pane > .titlebar button::after { content:""; position:absolute; inset:-9px }
-  .pane > .titlebar .ridges { margin:0 }
+  #desktop { --bio-height: min(188px, 60%, 100% - 174px) }
+  .shortcuts {
+    --icon-width: min(96px, 30vw);
+    --icon-height: clamp(53px, 11dvh, 60px);
+    inset: 12px 6px 56px;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    grid-template-rows: none;
+    grid-auto-rows: var(--icon-height);
+    gap: 6px 0;
+  }
+  #desktop:has(#whoami:not([hidden])) .shortcuts { top: calc(var(--bio-height) + 16px) }
+  #desktop .pane { inset:8px; width:auto; height:auto }
+  #desktop #whoami { bottom:auto; height:var(--bio-height) }
+  .pane > .titlebar { cursor:default }
+  .pane > .titlebar button { width:44px }
   .pane [data-control=zoom], .resize { display:none }
-  .status, .links { min-height:40px; padding-inline: 12px }
-  .tray { height: 43px }
-  .tray button { min-height:40px }
+  .status, .links { padding-inline:12px }
+  .status :is(a,button), .links a { min-height:38px }
+  .tray { left:8px; max-width:calc(100% - 16px) }
+}
+@media (min-width: 600px) and (max-width: 800px) and (max-height: 500px) {
+  #desktop { --bio-height: min(188px, 60%, 100% - 132px) }
+  .shortcuts { grid-template-columns:repeat(6,minmax(0,1fr)) }
 }
 @media (max-width: 480px) {
-  .menubar #sound { display:none }
-  .menubar details:nth-of-type(3) .menu { left:auto; right:-30px }
-  .menubar .brand { font-size:16px; gap:3px }
-  #clock { font-size:12px; padding:0 4px }
-}
-@media (max-width: 365px) {
-  #clock { display:none }
-  .shortcuts button { width:90px }
-  .shortcuts button > span:last-child { font-size:12px }
+  .menubar details:nth-of-type(3) .menu { left: min(0px, 100vw - 320px) }
 }
