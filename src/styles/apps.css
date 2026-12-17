@@ -24,11 +24,11 @@ h3 { font-size:16px; letter-spacing:-.02em }
 }
 .bio h1 { font-size: 20px; letter-spacing: -.035em }
 .bio p { font-size:calc(1em - 1px); color:var(--muted) }
-#whoami .links { min-height:36px; justify-content:flex-start; gap:24px; padding-inline:20px }
+#whoami .links { justify-content:flex-start; gap:24px; padding-inline:20px }
 @container (width < 370px) {
   .bio { padding:12px }
   .bio h1 { font-size:18px }
-  #whoami .links { justify-content:space-between; gap:4px; padding-inline:10px; font-size:12px }
+  #whoami .links { justify-content:space-between; gap:4px; padding-inline:10px }
 }
 
 /* Shared rows for OSS, Projects and other directories. */
@@ -50,7 +50,8 @@ h3 { font-size:16px; letter-spacing:-.02em }
 .directory-detail strong { color:var(--ink); font-size:12px; font-weight:600 }
 .directory-detail > *, .directory-meta { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .directory-meta { max-width:32% }
-.directory-row svg { width:14px; height:14px; color:var(--ink) }
+.directory-row svg { color:var(--ink) }
+.directory-star svg { width:14px; height:14px }
 .directory-star { display:inline-block; margin-left:4px; vertical-align:-3px }
 @container (width < 400px) {
   .directory-row { gap:6px; padding-inline:9px }

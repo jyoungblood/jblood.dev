@@ -2,6 +2,19 @@
 import { icons } from '@iconify-json/heroicons';
 interface Props { name: string }
 const { name } = Astro.props;
-const icon = icons.icons[name + '-16-solid'];
+// Small text labels use single-pixel details on a 12px grid.
+const small: Record<string, string> = {
+  'arrow-up-right': 'M7 4h1v1H7z M6 5h1v1H6z M5 6h1v1H5z M4 7h1v1H4z M3 8h1v1H3z M2 9h1v1H2z',
+  envelope: 'M0 2h11v8H0z M1 3v6h9V3z M1 3h1v1H1z M2 4h2v1H2z M4 5h3v1H4z M7 4h2v1H7z M9 3h1v1H9z',
+  'arrow-path': 'M4 1h4v1H4z M3 2h1v1H3z M2 3h1v2H2z M8 2h1v1H8z M9 3h1v1H9z M10 1h1v4H7V4h3z M8 11H4v-1h4z M9 10H8V9h1z M10 9H9V7h1z M4 10H3V9h1z M3 9H2V8h1z M2 11H1V7h4v1H2z',
+};
+const path = small[name];
 ---
-<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="shrink-0 fill-current" set:html={icon.body} />
+{path ? (
+  <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="currentColor" shape-rendering="crispEdges">
+    {name === 'arrow-up-right' && <path d="M4 3h5v5H8V4H4z" opacity=".8" />}
+    <path fill-rule="evenodd" d={path} />
+  </svg>
+) : (
+  <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="shrink-0 fill-current" set:html={icons.icons[name + '-16-solid'].body} />
+)}

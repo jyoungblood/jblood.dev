@@ -92,7 +92,8 @@ hr { border-color: var(--rule); margin: 4px 0 }
 .menubar > button:hover > .menu-label,
 summary:hover > .menu-label,
 details[open] > summary > .menu-label { background: #000; color: #fff }
-.menu button:hover { background: #ddd; color: #151b1b }
+.menu button:hover,
+#desktop-menu:not(:has(button:hover)) button:focus-visible { background: #ddd; color: #151b1b }
 .brand:hover .mark, details[open] > .brand .mark { background-image: url(/favicon.svg) }
 .menubar > button:focus-visible, .menubar summary:focus-visible {
   outline-color: currentColor;
@@ -134,7 +135,7 @@ summary { height: 100% }
   min-width: min(178px, 95vw);
   font-size: 12px;
 }
-#desktop-menu button { padding-inline:10px; outline-offset:-2px }
+#desktop-menu button { padding-inline:10px; outline:none }
 #running:not(:has(button:not([hidden]))) { display: none }
 #running { border-top: 1px solid var(--rule); padding-top: 4px; margin-top: 4px }
 .window-state { width: 1em }
@@ -339,7 +340,7 @@ body[data-dark-paper] .pane[data-active] > .inside > .scroll {
   border-top: var(--edge);
   padding: 0 25px 0 14px;
   min-height: var(--status-height);
-  font: 13px var(--font-ui);
+  font: 10px var(--font-ui);
 }
 .status :is(a,button), .links a { display:inline-flex; gap:4px; align-items:center; min-height:28px }
 .status button:hover { text-decoration:underline; text-underline-offset:3px }

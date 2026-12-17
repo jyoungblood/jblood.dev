@@ -11,7 +11,7 @@ input:is([type=checkbox], [type=radio], [type=color]) {
 body[data-dark-paper] { --text-cursor: url(/cursors/text-light.svg) }
 
 input:is([type=text], [type=search]), textarea, p, h1, h3, time, .prose,
-.system-logo, .sample-frame code, .status output, article.directory-row {
+.system-logo, .sample-frame code, article.directory-row {
   cursor: var(--text-cursor, url(/cursors/text.svg)) 4 9, text;
 }
 
