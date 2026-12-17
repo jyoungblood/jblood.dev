@@ -55,6 +55,11 @@ function radioValue(inputs: HTMLInputElement[], value: unknown) {
   return inputs.find((input) => input.checked)!.value;
 }
 
+function isDark(color: string) {
+  const rgb = parseInt(color.slice(1), 16);
+  return 0.299 * (rgb >> 16) + 0.587 * ((rgb >> 8) & 255) + 0.114 * (rgb & 255) < 128;
+}
+
 function apply(values: Record<string, unknown>) {
   for (const input of colors) {
     const value = values[input.name];
@@ -62,10 +67,8 @@ function apply(values: Record<string, unknown>) {
     root.style.setProperty('--' + input.name, input.value);
     input.nextElementSibling!.textContent = input.value;
   }
-  // Use a lighter pink on dark desktops, including custom colors.
-  const rgb = parseInt(root.style.getPropertyValue('--desktop').slice(1), 16);
-  const brightness = 0.299 * (rgb >> 16) + 0.587 * ((rgb >> 8) & 255) + 0.114 * (rgb & 255);
-  document.body.toggleAttribute('data-dark-desktop', brightness < 128);
+  document.body.toggleAttribute('data-dark-desktop', isDark(root.style.getPropertyValue('--desktop')));
+  document.body.toggleAttribute('data-dark-paper', isDark(root.style.getPropertyValue('--paper')));
   const pattern = radioValue(patterns, values.pattern);
   const font = radioValue(fonts, values.font);
   root.dataset.font = font;

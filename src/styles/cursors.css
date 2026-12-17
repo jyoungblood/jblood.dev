@@ -1,0 +1,42 @@
+/* Retrosmart. Source and license in public/cursors/. */
+html, dialog, dialog::backdrop, button:disabled {
+  cursor: url(/cursors/default.svg) 0 0, default;
+}
+
+a[href], button, summary, label, #results > div,
+input:is([type=checkbox], [type=radio], [type=color]) {
+  cursor: url(/cursors/pointer.svg) 5 0, pointer;
+}
+
+body[data-dark-paper] { --text-cursor: url(/cursors/text-light.svg) }
+
+input:is([type=text], [type=search]), textarea, p, h1, h3, time, .prose,
+.system-logo, .sample-frame code, .status output, article.directory-row {
+  cursor: var(--text-cursor, url(/cursors/text.svg)) 4 9, text;
+}
+
+input[type=range] {
+  cursor: url(/cursors/size_hor.svg) 7 3, ew-resize;
+}
+
+.selection-area:has(> .marquee:not([hidden])) {
+  cursor: url(/cursors/crosshair.svg) 7 7, crosshair;
+}
+
+.shortcuts button[data-dragging] {
+  cursor: url(/cursors/closedhand.svg) 9 2, grabbing;
+}
+
+@media (width > 800px) {
+  .pane:not([data-zoom]) > .titlebar {
+    cursor: url(/cursors/openhand.svg) 9 6, grab;
+  }
+
+  .pane:not([data-zoom]) > .titlebar:active {
+    cursor: url(/cursors/closedhand.svg) 9 2, grabbing;
+  }
+
+  .resize {
+    cursor: url(/cursors/size_fdiag.svg) 6 6, nwse-resize;
+  }
+}

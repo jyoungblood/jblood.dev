@@ -35,7 +35,7 @@ function sync() {
     tray.querySelector<HTMLElement>(`[data-open="${id}"]`)!.hidden = !minimized.has(id);
     const item = document.querySelector<HTMLElement>(`#running [data-open="${id}"]`)!;
     item.hidden = index < 0 && !minimized.has(id);
-    item.querySelector('span')!.textContent = active ? '✓' : minimized.has(id) ? '–' : '';
+    item.querySelector('.window-state')!.textContent = active ? '✓' : minimized.has(id) ? '–' : '';
   }
   tray.hidden = !minimized.size;
   save();
@@ -208,7 +208,7 @@ desktop.addEventListener('contextmenu', (event) => {
   if (shortcut) {
     const id = shortcut.dataset.open as App;
     openItem.dataset.open = id;
-    openItem.textContent = (tray.contains(shortcut) ? 'Restore ' : 'Open ') + apps[id].title;
+    openItem.querySelector('.menu-label')!.textContent = (tray.contains(shortcut) ? 'Restore ' : 'Open ') + apps[id].title;
   }
   const anchor = shortcut?.getBoundingClientRect();
   const keyboard = anchor && !event.clientX && !event.clientY;

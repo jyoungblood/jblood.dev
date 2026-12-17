@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./apps.css";
+@import "./cursors.css";
+@import "./scrollbars.css";
 
 @theme {
   --font-mono: 'Commit Mono', ui-monospace, monospace;
@@ -11,18 +13,19 @@
   text-rendering: geometricPrecision;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --edge: 1px solid var(--ink);
-  --shade: color-mix(in srgb, var(--paper) 80%, var(--ink));
   --chrome: color-mix(in srgb, var(--desktop) 44%, var(--paper));
-  --faint: color-mix(in srgb, var(--ink) 6%, var(--paper));
-  --muted: color-mix(in srgb, var(--ink) 86%, var(--paper));
-  --rule: color-mix(in srgb, var(--ink) 22%, transparent);
-  --selection: color-mix(in srgb, var(--accent) 48%, var(--paper));
   --marquee: #ff1685;
   --bar: 29px;
   --title-height: 29px;
   --status-height: 29px;
   --row-height: 44px;
+}
+:root, .pane[data-active] > .inside > .scroll {
+  --edge: 1px solid var(--ink);
+  --faint: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  --muted: color-mix(in srgb, var(--ink) 86%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 22%, transparent);
+  --selection: color-mix(in srgb, var(--accent) 48%, var(--paper));
 }
 :root[data-font="sans"] { --font-ui: var(--font-sans) }
 code, pre, samp { font-family: inherit }
@@ -59,8 +62,8 @@ body[data-pattern="dots"] {
   background-size: 12px 12px;
 }
 [hidden] { display: none !important }
-button, summary { user-select: none; cursor: pointer; touch-action: manipulation }
-button:disabled { opacity: .45; cursor: default }
+button, summary { user-select: none; touch-action: manipulation }
+button:disabled { opacity: .45 }
 :focus-visible { outline: 2px solid var(--line); outline-offset: 2px }
 input:focus-visible { outline-offset: -1px }
 ::selection { background: var(--accent); color: var(--ink) }
@@ -85,9 +88,12 @@ hr { border-color: var(--rule); margin: 4px 0 }
   background: var(--paper);
   border-bottom: var(--edge);
 }
-.menubar > button:hover, .menubar summary:hover, .menubar details[open] summary {
-  background: var(--selection);
-}
+.menu-label { padding: 1px; line-height: 1 }
+.menubar > button:hover > .menu-label,
+summary:hover > .menu-label,
+details[open] > summary > .menu-label { background: #000; color: #fff }
+.menu button:hover { background: #ddd; color: #151b1b }
+.brand:hover .mark, details[open] > .brand .mark { background-image: url(/favicon.svg) }
 .menubar > button:focus-visible, .menubar summary:focus-visible {
   outline-color: currentColor;
   outline-offset: -3px;
@@ -103,10 +109,10 @@ summary::-webkit-details-marker { display: none }
   white-space: nowrap;
 }
 summary { height: 100% }
-.menubar :is(summary, button) { padding-inline: 10px; gap: 6px }
-.brand { font-size: 14px }
-.mark { display: inline-block; width: 1.23em; height: 1.23em; background: currentColor; mask: url(/favicon.svg) center/contain no-repeat }
-.menu button:hover, .tray button:hover { background: var(--selection) }
+.menubar :is(summary, button) { padding-inline: 6px; gap: 4px }
+.menubar summary, .menubar > button { padding-inline: 8px }
+.mark { display: inline-block; width: 17px; height: 17px; background: url(../../design/marks/07-jar-black.svg) center/contain no-repeat }
+.tray button:hover { background: var(--selection) }
 .menu, dialog, .pane {
   background: var(--paper);
   color: var(--ink);
@@ -117,11 +123,11 @@ summary { height: 100% }
   left: -1px;
   top: 100%;
   padding: 4px;
-  min-width: 204px;
+  min-width: 176px;
   max-height: calc(100dvh - 54px);
   overflow-y: auto;
 }
-.menu button { display: flex; align-items:center; width: 100%; height: 32px; font-weight: 400 }
+.menu button { display: flex; align-items:center; width: 100%; height: 28px; font-weight: 400 }
 #desktop-menu {
   position: fixed;
   z-index: 2;
@@ -131,7 +137,7 @@ summary { height: 100% }
 #desktop-menu button { padding-inline:10px; outline-offset:-2px }
 #running:not(:has(button:not([hidden]))) { display: none }
 #running { border-top: 1px solid var(--rule); padding-top: 4px; margin-top: 4px }
-#running span { width: 1em }
+.window-state { width: 1em }
 .spacer { flex: 1 }
 kbd, .search-line button {
   padding: 2px 5px;
@@ -150,7 +156,6 @@ kbd, .search-line button {
   background: var(--chrome);
   font-size: 12px;
   overflow-x: auto;
-  scrollbar-width: thin;
 }
 .tray:focus-within { z-index: 10 }
 .tray button {
@@ -219,8 +224,8 @@ kbd, .search-line button {
 .shortcuts button span {
   text-transform: uppercase;
   padding: 1px 2px 0;
-  color: #fff;
-  background: #333;
+  color: #000;
+  background: #f2f3f3;
 }
 @supports (text-box: trim-both cap alphabetic) {
   .shortcuts button span {
@@ -229,13 +234,13 @@ kbd, .search-line button {
   }
 }
 .shortcuts button:is(:focus-visible, [aria-pressed=true], [data-dragging]) span {
-  color: #000;
-  background: #fff;
+  color: #fff;
+  background: #000;
 }
 @media (hover: hover) {
-  .shortcuts button:hover span { color: #000; background: #fff }
+  .shortcuts button:hover span { color: #fff; background: #000 }
 }
-.shortcuts button[data-dragging] { z-index: 20; cursor: grabbing }
+.shortcuts button[data-dragging] { z-index: 20 }
 .pane {
   --width: 460px;
   --height: 366px;
@@ -245,6 +250,7 @@ kbd, .search-line button {
   --actual-h: min(100% - 8px, var(--h, var(--height)));
   width: var(--actual-w);
   height: var(--actual-h);
+  box-shadow: 1px 1px 0 var(--ink);
   position: absolute;
   left: clamp(2px, var(--x, var(--left)), 100% - var(--actual-w) - 6px);
   top: clamp(2px, var(--y, var(--above)), 100% - var(--actual-h) - 6px);
@@ -265,7 +271,7 @@ kbd, .search-line button {
 #theme { --width: 664px; --height: 524px }
 #log { --width: 540px; --height: 470px }
 #projects { --width: 504px; --height: 338px }
-#system { --width: 432px; --height: 350px }
+#system { --width: 272px; --height: 160px }
 #help { --height: 220px }
 #help .reading { font-size: 13px }
 .pane[data-zoom] { left: 0; top: 0; width: 100%; height: 100% }
@@ -283,23 +289,24 @@ kbd, .search-line button {
   background: var(--chrome);
   border-bottom: var(--edge);
 }
-.pane > .titlebar { cursor: grab; touch-action: none; gap: 0 }
-.pane > .titlebar:active { cursor: grabbing }
+.pane > .titlebar { touch-action: none; gap: 0 }
 .pane[data-active] > .titlebar, .sample-frame .titlebar, dialog .titlebar { background: var(--accent) }
-.titlebar h2 { padding-left: 7px; flex:1; white-space: nowrap; font-weight:400 }
-.pane[data-active] > .titlebar h2 { font-weight:700 }
-.titlebar button { display:grid; place-items:center; width:30px; height:100% }
+.titlebar h2 { padding-left: 7px; flex:1; white-space: nowrap; font-weight:700 }
+.titlebar button { display:grid; place-items:center; width:20px; height:100%; padding-block:4px }
+@media (width > 800px) {
+  .titlebar button + button { margin-left:1px }
+}
+.titlebar [data-control=close] { width:24px; padding-right:4px }
 .titlebar button:focus-visible { outline-offset:-2px }
-.titlebar button:hover { color: var(--paper); background: var(--ink) }
-[data-control=zoom] span { width: 10px; height: 10px; border: 1px solid currentColor }
-[data-zoom] [data-control=zoom] span { width: 8px; height: 8px; box-shadow: 2px -2px currentColor }
+.titlebar button:hover { color:var(--paper); background:var(--ink) content-box }
+.titlebar [data-control] svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1 }
+.pane:not([data-zoom]) .restore, .pane[data-zoom] .maximize { display:none }
 .resize {
   position: absolute;
   bottom: 0;
   right: 0;
   width: 17px;
   height: 17px;
-  cursor: nwse-resize;
   touch-action: none;
 }
 .resize::after {
@@ -310,7 +317,19 @@ kbd, .search-line button {
   border-bottom: var(--edge);
 }
 .inside { display:flex; flex:1; flex-direction:column; min-height:0; container-type: inline-size }
-.scroll { min-height:0; overflow:auto; flex:1; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--shade) transparent }
+.pane[data-active] > .inside > :is(.scroll, .plot) {
+  --window-bg: #fff;
+  background: var(--window-bg);
+}
+/* Keep text, controls and the I-beam legible on white in dark themes. */
+body[data-dark-paper] .pane[data-active] > .inside > .scroll {
+  --paper: #fff;
+  --ink: #151b1b;
+  --accent: var(--line);
+  --text-cursor: initial;
+  color: var(--ink);
+}
+.scroll { min-height:0; overflow:auto; flex:1; overscroll-behavior:contain }
 .status, .links {
   display:flex;
   align-items:center;
@@ -365,9 +384,9 @@ kbd, .search-line button {
   }
   #desktop:has(#whoami:not([hidden])) .shortcuts { top: calc(var(--bio-height) + 16px) }
   #desktop .pane { inset:8px; width:auto; height:auto }
+  #desktop #system { max-width:var(--width); max-height:var(--height); margin:auto }
   #desktop #whoami { bottom:auto; height:var(--bio-height) }
-  .pane > .titlebar { cursor:default }
-  .pane > .titlebar button { width:44px }
+  .pane > .titlebar button { width:44px; padding:0 }
   .pane [data-control=zoom], .resize { display:none }
   .status, .links { padding-inline:12px }
   .status :is(a,button), .links a { min-height:38px }

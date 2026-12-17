@@ -88,16 +88,9 @@ import Plotter from '../components/Plotter.astro';
       <Collections />
       <Appearance />
       <Window id="system">
-        <div class="scroll reading">
-          <div class="system-logo"><span class="mark"></span>bloodOS</div>
-          <p>Version 0.1 · Jonathan Youngblood</p>
-          <article><h3>Changelog</h3>
-            <p>First desktop release. Browse open source projects, generate a drawing in {apps.plotter.title}, or change the system colors in {apps.theme.title}.</p>
-          </article>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" class="control" data-open="theme">{apps.theme.title}…</button>
-            <button type="button" class="control" data-open="help">{apps.help.title}</button>
-          </div>
+        <div class="scroll grid place-content-center justify-items-center gap-2">
+          <div class="system-logo"><img src="/favicon.svg" width="32" height="32" alt="" />bloodOS</div>
+          <p class="text-xs">Version 0.1</p>
         </div>
       </Window>
       <Window id="help">

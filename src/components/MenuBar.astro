@@ -12,42 +12,42 @@ const windowActions = [
   <details>
     <summary class="brand" aria-label="bloodOS"><span class="mark"></span></summary>
     <div class="menu">
-      <button type="button" data-open="system">About bloodOS</button>
-      <button type="button" data-open="theme">{apps.theme.title}…</button>
+      <button type="button" data-open="system"><span class="menu-label">About bloodOS</span></button>
+      <button type="button" data-open="theme"><span class="menu-label">{apps.theme.title}…</span></button>
       <hr />
-      <button type="button" data-action="reset">Reset</button>
+      <button type="button" data-action="reset"><span class="menu-label">Reset</span></button>
     </div>
   </details>
   <details>
-    <summary>Apps</summary>
+    <summary><span class="menu-label">Apps</span></summary>
     <div class="menu">
-      {shortcuts.map(id => <button type="button" data-open={id}><AppIcon app={id} />{apps[id].title}</button>)}
+      {shortcuts.map(id => <button type="button" data-open={id}><AppIcon app={id} /><span class="menu-label">{apps[id].title}</span></button>)}
       <hr />
-      <button type="button" data-open="help">{apps.help.title}</button>
+      <button type="button" data-open="help"><span class="menu-label">{apps.help.title}</span></button>
     </div>
   </details>
   <details>
-    <summary>Window</summary>
+    <summary><span class="menu-label">Window</span></summary>
     <div class="menu">
-      {windowActions.map(([action, label]) => <button type="button" data-action={action}>{label}</button>)}
+      {windowActions.map(([action, label]) => <button type="button" data-action={action}><span class="menu-label">{label}</span></button>)}
       <div id="running">
-        {ids.map(id => <button type="button" data-open={id}><span></span>{apps[id].title}</button>)}
+        {ids.map(id => <button type="button" data-open={id}><span class="window-state"></span><span class="menu-label">{apps[id].title}</span></button>)}
       </div>
     </div>
   </details>
-  <button type="button" class="help-link" data-open="help">Help</button>
+  <button type="button" class="help-link" data-open="help"><span class="menu-label">Help</span></button>
   <div class="spacer"></div>
   <button type="button" data-action="search" aria-label="Search apps and content" aria-keyshortcuts="Control+k">
-    <Glyph name="magnifying-glass" /><span>Search</span>
+    <Glyph name="magnifying-glass" /><span class="menu-label">Search</span>
   </button>
 </nav>
 <div class="menu" id="desktop-menu" role="menu" aria-label="Desktop" hidden>
-  <button type="button" role="menuitem" tabindex="-1" data-open="" hidden></button>
+  <button type="button" role="menuitem" tabindex="-1" data-open="" hidden><span class="menu-label"></span></button>
   {windowActions.map(([action, label]) => (
-    <button type="button" role="menuitem" tabindex="-1" data-action={action}>{label}</button>
+    <button type="button" role="menuitem" tabindex="-1" data-action={action}><span class="menu-label">{label}</span></button>
   ))}
   <hr />
-  <button type="button" role="menuitem" tabindex="-1" data-open="theme">{apps.theme.title}…</button>
+  <button type="button" role="menuitem" tabindex="-1" data-open="theme"><span class="menu-label">{apps.theme.title}…</span></button>
 </div>
 <dialog id="launcher" aria-label="Launcher">
   <div class="search-line">

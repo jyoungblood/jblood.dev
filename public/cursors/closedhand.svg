@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+<!-- Retrosmart by Manuel Domínguez López and useless-anvil. GPL-3.0-only (LICENSE.txt).
+Converted to SVG 2026-12-16. Original source: src/win-ish/32-closedhand.xpm
+/* XPM */
+static char * 32_closedhand_xpm[] = {
+"32 32 3 1",
+" 	c None",
+".	c #00FFFF",
+"+	c #FF7F50",
+"    .. .. ..                    ",
+"   .++.++.++..                  ",
+"  ..++.++.++.+.                 ",
+" .+.++++++++++.                 ",
+" .++.+++++++++.                 ",
+" .++++++++++++.                 ",
+"  .+++++++++++.                 ",
+"  .+++++++++++.                 ",
+"   .+++++++++.                  ",
+"    .+++++++.                   ",
+"     .++++++.                   ",
+"      ......                    ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                "};
+-->
+  <path fill="#000" d="M4 0h2v1H4zM7 0h2v1H7zM10 0h2v1H10zM3 1h1v1H3zM6 1h1v2H6zM9 1h1v2H9zM12 1h2v1H12zM2 2h2v1H2zM12 2h1v1H12zM14 2h1v6H14zM1 3h1v3H1zM3 3h1v1H3zM4 4h1v1H4zM2 6h1v2H2zM3 8h1v1H3zM13 8h1v1H13zM4 9h1v1H4zM12 9h1v2H12zM5 10h1v1H5zM6 11h6v1H6z"/>
+  <path fill="#fff" d="M4 1h2v2H4zM7 1h2v2H7zM10 1h2v2H10zM13 2h1v1H13zM2 3h1v1H2zM4 3h10v1H4zM2 4h2v1H2zM5 4h9v1H5zM2 5h12v1H2zM3 6h11v2H3zM4 8h9v1H4zM5 9h7v1H5zM6 10h6v1H6z"/>
+</svg>

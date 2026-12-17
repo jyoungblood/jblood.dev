@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+<!-- Retrosmart by Manuel Domínguez López and useless-anvil. GPL-3.0-only (LICENSE.txt).
+Converted to SVG 2026-12-16. Original source: src/mac-ish/brighter/32-crosshair.xpm
+/* XPM */
+static char *_2_crosshair[] = {
+"32 32 3 1 ",
+"  c None",
+". c #00FFFF",
+"X c #FF7F50",
+"      XXX                       ",
+"      X.X                       ",
+"      X.X                       ",
+"      X.X                       ",
+"      X.X                       ",
+"      X.X                       ",
+"XXXXXXX.XXXXXXX                 ",
+"X...... ......X                 ",
+"XXXXXXX.XXXXXXX                 ",
+"      X.X                       ",
+"      X.X                       ",
+"      X.X                       ",
+"      X.X                       ",
+"      X.X                       ",
+"      XXX                       ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                "
+};
+-->
+  <path fill="#fff" d="M7 1h1v6H7zM1 7h6v1H1zM8 7h6v1H8zM7 8h1v6H7z"/>
+  <path fill="#000" d="M6 0h3v1H6zM6 1h1v5H6zM8 1h1v5H8zM0 6h7v1H0zM8 6h7v1H8zM0 7h1v1H0zM14 7h1v1H14zM0 8h7v1H0zM8 8h7v1H8zM6 9h1v5H6zM8 9h1v5H8zM6 14h3v1H6z"/>
+</svg>

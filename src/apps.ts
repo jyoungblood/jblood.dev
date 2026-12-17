@@ -10,7 +10,7 @@ export const apps = {
   },
   system: {
     title: 'System info',
-    keys: 'bloodOS about version changelog',
+    keys: 'bloodOS about version',
   },
   help: { title: 'Help', keys: 'keys shortcuts instructions' },
 };

@@ -1,0 +1,41 @@
+/* Keep native scrolling and let overflow: auto decide when a bar is needed. */
+@media (any-pointer: fine) and (forced-colors: none) {
+  @supports not selector(::-webkit-scrollbar) {
+    :root, .scroll { scrollbar-color: var(--muted) var(--window-bg, var(--paper)) }
+  }
+
+  ::-webkit-scrollbar {
+    width: 22px;
+    height: 22px;
+    background: transparent;
+  }
+  ::-webkit-scrollbar-corner { background: transparent }
+  ::-webkit-scrollbar-button { display: none }
+
+  ::-webkit-scrollbar-track {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath fill='%23555' d='M0 0h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E") center padding-box;
+  }
+  ::-webkit-scrollbar-track:vertical {
+    margin-block: 6px;
+    border-inline: 9px solid transparent;
+  }
+  ::-webkit-scrollbar-track:horizontal {
+    margin-inline: 6px;
+    border-block: 9px solid transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: solid transparent;
+    background: var(--window-bg, var(--paper)) padding-box;
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  ::-webkit-scrollbar-thumb:vertical { min-height: 22px; border-width: 0 7px }
+  ::-webkit-scrollbar-thumb:horizontal { min-width: 22px; border-width: 7px 0 }
+
+  /* Leave room for the resize grip in windows without a footer. */
+  @media (width > 800px) {
+    .pane:not([data-zoom]) .scroll:last-child::-webkit-scrollbar-track:vertical {
+      margin-bottom: 18px;
+    }
+  }
+}

@@ -40,7 +40,6 @@ const posts = (await getCollection('microblog', ({data}) => data.status === 'pub
         <div class="prose max-w-[65ch]"><Content /></div>
       </article>
     })}
-    {!posts.length && <div class="empty"><h3>No posts yet</h3>
-      <button type="button" class="control" data-open="system">View system changelog <Glyph name="arrow-right" /></button></div>}
+    {!posts.length && <div class="empty"><h3>No posts yet</h3></div>}
   </div>
 </Window>

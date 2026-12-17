@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+<!-- Retrosmart by Manuel Domínguez López and useless-anvil. GPL-3.0-only (LICENSE.txt).
+Converted to SVG 2026-12-16. Original source: src/mac-ish/32-size_hor.xpm
+/* XPM */
+static char *_2_size_hor[] = {
+"32 32 3 1 ",
+"  c None",
+". c #00FFFF",
+"X c #FF7F50",
+"   ..      ..                   ",
+"  .X.      .X.                  ",
+" .XX........XX.                 ",
+".XXXXXXXXXXXXXX.                ",
+".XXXXXXXXXXXXXX.                ",
+" .XX........XX.                 ",
+"  .X.      .X.                  ",
+"   ..      ..                   ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                "
+};
+-->
+  <path fill="#000" d="M3 0h2v1H3zM11 0h2v1H11zM2 1h1v1H2zM4 1h1v1H4zM11 1h1v1H11zM13 1h1v1H13zM1 2h1v1H1zM4 2h8v1H4zM14 2h1v1H14zM0 3h1v2H0zM15 3h1v2H15zM1 5h1v1H1zM4 5h8v1H4zM14 5h1v1H14zM2 6h1v1H2zM4 6h1v1H4zM11 6h1v1H11zM13 6h1v1H13zM3 7h2v1H3zM11 7h2v1H11z"/>
+  <path fill="#fff" d="M3 1h1v1H3zM12 1h1v1H12zM2 2h2v1H2zM12 2h2v1H12zM1 3h14v2H1zM2 5h2v1H2zM12 5h2v1H12zM3 6h1v1H3zM12 6h1v1H12z"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+<!-- Retrosmart by Manuel Domínguez López and useless-anvil. GPL-3.0-only (LICENSE.txt).
+Converted to SVG 2026-12-16. Original source: src/mac-ish/32-size_fdiag.xpm
+/* XPM */
+static char * 32_size_fdiag_xpm[] = {
+"32 32 3 1",
+" 	c None",
+".	c #00FFFF",
+"+	c #FF7F50",
+".......                         ",
+".+++++.                         ",
+".+++...                         ",
+".++++.                          ",
+".+.+++.                         ",
+".+..+++.                        ",
+"... .+++.                       ",
+"     .+++. ...                  ",
+"      .+++..+.                  ",
+"       .+++.+.                  ",
+"        .++++.                  ",
+"       ...+++.                  ",
+"       .+++++.                  ",
+"       .......                  ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                "};
+-->
+  <path fill="#000" d="M0 0h7v1H0zM0 1h1v5H0zM6 1h1v1H6zM4 2h3v1H4zM5 3h1v1H5zM2 4h1v1H2zM6 4h1v1H6zM2 5h2v1H2zM7 5h1v1H7zM0 6h3v1H0zM4 6h1v1H4zM8 6h1v1H8zM5 7h1v1H5zM9 7h1v1H9zM11 7h3v1H11zM6 8h1v1H6zM10 8h2v1H10zM13 8h1v5H13zM7 9h1v1H7zM11 9h1v1H11zM8 10h1v1H8zM7 11h3v1H7zM7 12h1v1H7zM7 13h7v1H7z"/>
+  <path fill="#fff" d="M1 1h5v1H1zM1 2h3v1H1zM1 3h4v1H1zM1 4h1v2H1zM3 4h3v1H3zM4 5h3v1H4zM5 6h3v1H5zM6 7h3v1H6zM7 8h3v1H7zM12 8h1v2H12zM8 9h3v1H8zM9 10h4v1H9zM10 11h3v1H10zM8 12h5v1H8z"/>
+</svg>

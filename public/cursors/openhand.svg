@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+<!-- Retrosmart by Manuel Domínguez López and useless-anvil. GPL-3.0-only (LICENSE.txt).
+Converted to SVG 2026-12-16. Original source: src/win-ish/32-openhand.xpm
+/* XPM */
+static char * 32_openhand_xpm[] = {
+"32 32 3 1",
+" 	c None",
+".	c #00FFFF",
+"+	c #FF7F50",
+"       ..                       ",
+"   .. .++...                    ",
+"  .++..++.++.                   ",
+"  .++..++.++...                 ",
+"  .+++.++.++.++.                ",
+"   .++.++.++.++.                ",
+" ...++.++.++.++.                ",
+".++..+++++++++.                 ",
+".+++.+++++++++.                 ",
+" .++++++++++++.                 ",
+"  .+++++++++++.                 ",
+"  .+++++++++++.                 ",
+"   .+++++++++.                  ",
+"    .+++++++.                   ",
+"     .++++++.                   ",
+"      ......                    ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                "};
+-->
+  <path fill="#000" d="M7 0h2v1H7zM3 1h2v1H3zM6 1h1v1H6zM9 1h3v1H9zM2 2h1v3H2zM5 2h2v2H5zM9 2h1v5H9zM12 2h1v1H12zM12 3h3v1H12zM6 4h1v3H6zM12 4h1v3H12zM15 4h1v3H15zM3 5h1v1H3zM1 6h3v1H1zM0 7h1v2H0zM3 7h2v1H3zM14 7h1v5H14zM4 8h1v1H4zM1 9h1v1H1zM2 10h1v2H2zM3 12h1v1H3zM13 12h1v1H13zM4 13h1v1H4zM12 13h1v2H12zM5 14h1v1H5zM6 15h6v1H6z"/>
+  <path fill="#fff" d="M7 1h2v6H7zM3 2h2v2H3zM10 2h2v5H10zM3 4h3v1H3zM13 4h2v3H13zM4 5h2v2H4zM1 7h2v1H1zM5 7h9v2H5zM1 8h3v1H1zM2 9h12v1H2zM3 10h11v2H3zM4 12h9v1H4zM5 13h7v1H5zM6 14h6v1H6z"/>
+</svg>

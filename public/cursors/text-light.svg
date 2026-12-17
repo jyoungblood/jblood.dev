@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+<!-- Retrosmart by Manuel Domínguez López and useless-anvil. GPL-3.0-only (LICENSE.txt).
+Converted to SVG 2026-12-16. Original source: src/cur-font/32-text.xpm
+Outline removed for a single-color I-beam.
+/* XPM */
+static char * 32_text_xpm[] = {
+"32 32 3 1",
+" 	c None",
+".	c #00FFFF",
+"+	c #FF7F50",
+"                                ",
+".... ....                       ",
+".+++.+++.                       ",
+"...+++...                       ",
+"  ..+..                         ",
+"   .+.                          ",
+"   .+.                          ",
+"   .+.                          ",
+"   .+.                          ",
+"   .+.                          ",
+"   .+.                          ",
+"   .+.                          ",
+"   .+.                          ",
+"  ..+..                         ",
+"...+++...                       ",
+".+++.+++.                       ",
+".... ....                       ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                ",
+"                                "};
+-->
+  <path fill="#fff" d="M1 2h3v1H1zM5 2h3v1H5zM3 3h3v1H3zM4 4h1v10H4zM3 14h3v1H3zM1 15h3v1H1zM5 15h3v1H5z"/>
+</svg>
