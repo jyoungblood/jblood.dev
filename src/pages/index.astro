@@ -14,6 +14,8 @@ import Repositories from '../components/Repositories.astro';
 import Collections from '../components/Collections.astro';
 import Appearance from '../components/Appearance.astro';
 import Plotter from '../components/Plotter.astro';
+
+const description = 'bloodOS v0.1 // J Youngblood software open source mad science art design archive';
 ---
 <!doctype html>
 <html lang="en" style={Object.entries(presets.Acme).map(([key,value]) => `--${key}:${value}`).join(';')}>
@@ -21,7 +23,8 @@ import Plotter from '../components/Plotter.astro';
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Jonathan Youngblood’s software, open source projects and experiments. Explore the bloodOS desktop." />
+    <meta name="description" content={description} />
+    <meta property="og:description" content={description} />
     <title>j youngblood // bloodOS v0.1</title>
     <style is:inline>
       html[data-restoring] #desktop:not([data-ready]) { visibility: hidden }
