@@ -1,5 +1,13 @@
 [
   {
+    "id": "jyoungblood/blood-cat",
+    "name": "blood-cat",
+    "description": "plan9's catclock for macos...written in blood 🩸",
+    "language": "Makefile",
+    "url": "https://github.com/jyoungblood/blood-cat",
+    "createdAt": "2026-12-30T21:35:15Z"
+  },
+  {
     "id": "jyoungblood/laravel-lexicon",
     "name": "laravel-lexicon",
     "description": "Visual guide to Laravel (WIP)",
@@ -27,7 +35,7 @@
     "id": "jyoungblood/jblood.dev",
     "name": "jblood.dev",
     "description": null,
-    "language": "Astro",
+    "language": "TypeScript",
     "url": "https://github.com/jyoungblood/jblood.dev",
     "createdAt": "2026-12-05T16:33:12Z"
   },
